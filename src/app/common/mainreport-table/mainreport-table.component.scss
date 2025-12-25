@@ -1,0 +1,513 @@
+/* Checkbox styling */
+.header-cell {
+  position: relative;
+}
+
+.header-wrapper {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.header-icon {
+  margin-left: 6px;
+  font-size: 18px;
+}
+
+.header-dropdown {
+position: fixed;
+  background: #fff;
+  width: 200px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  padding: 8px 0;
+}
+
+.dropdown-item {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f1f1f1;
+}
+
+.header-dropdown input {
+  width: 90%;
+  margin: 0 10px 10px;
+  padding: 5px;
+}
+
+input[type="checkbox"] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(14px);
+}
+.custom-tabs {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+   
+}
+
+.custom-tabs .tab-item {
+    padding: 5px 9px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #555;
+    transition: 0.3s;
+}
+
+.custom-tabs .tab-item:hover {
+    background: #f0f0f0;
+    color: #000;
+}
+
+.custom-tabs .tab-item.active {
+    background: #3f51b5;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Filter Button */
+.filter-btn-modern {
+    border: none;
+    background: #fff;
+    font-weight: 400;
+    color: #3f51b5;
+    padding: 5px 9px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+
+.filter-btn-modern i {
+    font-size: 15px;
+}
+
+.filter-btn-modern:hover {
+    background:  #3f51b5;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+/* Slide-in Panel */
+.filter-panel {
+  position: fixed;
+  top: 0;
+  right: -340px;
+  width: 300px;            /* Slightly smaller */
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: -2px 0 12px rgba(0,0,0,0.12);
+  transition: all 0.35s ease;
+  z-index: 9999;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;     
+}
+
+.filter-panel.open {
+  right: 0;
+}
+
+/* Header */
+.filter-header {
+  padding: 12px 14px;
+  background: #f3f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e1e4ea;
+}
+
+.filter-header h5 {
+  margin: 0;
+  font-size: 15px;         /* Smaller Title */
+  font-weight: 600;
+}
+
+/* Body */
+.filter-body {
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 13px;
+  display: block;
+}
+
+.field-list {
+  background: #f9fafc;
+  padding: 8px;
+  border: 1px solid #e3e6ed;
+  border-radius: 8px;
+}
+
+.filter-option {
+  margin-bottom: 6px;
+}
+
+.option-label {
+  font-size: 13px;         /* Reduced */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Input Cards */
+.filter-input-card {
+  background: #f9fafc;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+   display: none;
+  font-size: 13px;
+}
+
+.filter-input-card.show {
+  display: block;
+}
+
+.filter-input-header {
+  font-size: 13px;         /* Smaller */
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+/* Input Styles */
+.input-box {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd3df;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.input-box:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 2px rgba(63,81,181,0.25);
+}
+
+.checkbox-list .checkbox-item {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.dots-menu {
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0 5px;
+}
+
+td {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    vertical-align: middle !important;
+}
+
+.dropdown-menu {
+    min-width: 100px !important;
+}
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 12px; /* Small font size */
+}
+
+.dots-menu {
+    font-size: 18px;     /* Icon size */
+    cursor: pointer;
+    padding: 4px;
+}
+
+.dots-menu:hover {
+    color: #000;
+}
+
+.dropdown-panel {
+  position: fixed;
+  right: 20;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  min-width: 110px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 5px 0;
+  font-size: 12px;
+  /* Small font size inside menu */
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    padding: 6px 12px;
+    font-size: 12px;        /* Uniform small text */
+    cursor: pointer;
+    white-space: nowrap;
+    float: left !important;
+}
+.dropdown-item:hover {
+    background: #f5f5f5;
+}
+
+.dropdown-item i {
+    font-size: 18px;
+}
+
+.dropdown-item.delete {
+    color: #d9534f;
+}
+
+.dropdown-item.delete:hover {
+    background: #ffe9e9;
+}
+
+/* Footer */
+.filter-footer {
+  padding: 14px;
+  border-top: 1px solid #e1e4ea;
+  background: #f3f5f9;
+}
+
+.apply-btn,
+.reset-btn {
+  width: 100%;
+  padding: 8px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.apply-btn {
+  margin-bottom: 6px;
+}
+
+.eye-icon {
+  font-size: 16px;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+
+.eye-icon:hover {
+  color: #000;
+}
+.nav-tabs .nav-link {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.nav-tabs .nav-link.active {
+  background: #3f51b5;
+  color: white;
+}
+table th {
+  vertical-align: middle;
+   background-color: #C8C8C8 !important;
+  color: black !important;
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 2px solid #444;
+}
+
+
+/* --- Remove extra whitespace around pagination --- */
+.pagination,
+#pageSize,
+.page-link,
+.fw-semibold,
+.pagination li,
+.pagination .page-item {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Container spacing fix */
+.d-flex.justify-content-between.align-items-center.mt-3 {
+  margin-top: 8px !important;   /* Reduce white space */
+  padding-top: 0 !important;
+}
+
+/* Bottom section font */
+.d-flex.justify-content-between.align-items-center.mt-3,
+.d-flex.align-items-center.gap-3,
+.fw-semibold,
+label[for="pageSize"] {
+  font-size: 13px !important;
+}
+
+/* Page size dropdown */
+#pageSize.form-select {
+  height: 28px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+/* Pagination numbers */
+.pagination .page-link {
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+  line-height: 1 !important;
+}
+
+/* Reduce gap between items */
+.pagination {
+  gap: 2px !important;
+}
+
+/* Active page styling */
+.pagination .active {
+  background-color: #3f51b5 !important;
+  color: #fff !important;
+}
+
+/* Total Records label */
+.fw-semibold {
+  font-size: 13px !important;
+  color: #444 !important;
+}
+.column-panel {
+    position: absolute;
+    top: 35px;
+    left: 40px;
+    width: 165px; /* smaller width */
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 6px 10px; /* less padding */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    z-index: 1000;
+    font-size: 12px; /* smaller font for entire panel */
+}
+
+.column-panel label {
+    cursor: pointer;
+    margin-bottom: 4px; /* reduced spacing */
+    font-size: 12px;
+    display: block;
+}
+
+.small {
+    font-size: 12px !important;
+}
+
+/* smaller checkbox */
+.column-panel input[type="checkbox"] {
+    transform: scale(0.85); /* smaller checkbox */
+    margin-right: 5px;
+}
+
+/* smaller button */
+.small-btn {
+    font-size: 12px !important;
+    padding: 2px 6px !important;
+    height: 28px !important;
+    line-height: 1 !important;
+}
+
+
+/* Force dropdown to the right end of each row */
+td .custom-dropdown {
+     text-align: left;   /* Align "Edit" and "Delete" text to the end */
+
+}
+.header-action-panel {
+    position: absolute;
+    top: 4px !important;
+    left: 22px !important;
+    background: #fff;
+    border: 1px solid #ccc;
+    display: flex;
+    gap: 20px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.panel-item {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.panel-item:hover {
+    color: #007bff;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

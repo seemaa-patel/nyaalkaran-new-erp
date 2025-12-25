@@ -1,0 +1,71 @@
+<div class="row mb-2">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body py-2">
+                <div class="row align-items-center">
+
+                    <div class="col-md-4 d-flex justify-content-start">
+                        {{ path }}
+                    </div>
+
+                    <!-- Center Title -->
+                    <div class="col-md-4 d-flex justify-content-center">
+                        <h6 class="card-title fw-bold mb-0 title-small">{{ title }}</h6>
+                    </div>
+
+                    <!-- Right Buttons -->
+                    <div class="col-md-4 text-end d-flex justify-content-end align-items-center gap-2">
+
+                        <!-- Add Button -->
+                        <button *ngIf="showAdd" class="btn btn-success btn-xs" (click)="add.emit()">
+                            <i class="mdi mdi-account-plus icon-small"></i>
+                        </button>
+
+                        <!-- Dropdown Icon -->
+                        <div class="btn-group" ngbDropdown>
+                            <button class="btn btn-outline-secondary btn-xs" ngbDropdownToggle>
+                                <i class="mdi mdi-dots-horizontal icon-small"></i>
+                            </button>
+
+                            <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end">
+
+                                <!-- Export Parent -->
+                                <div class="dropdown-submenu">
+
+                                    <button
+                                        class="dropdown-item item-small d-flex justify-content-between align-items-center"
+                                        type="button">
+                                        <span>
+                                            <i class="mdi mdi-file-export icon-small me-1"></i> Export
+                                        </span>
+                                        <i class="mdi mdi-chevron-down"></i>
+                                    </button>
+
+                                    <!-- Submenu -->
+                                    <div class="dropdown-menu submenu submenu-vertical">
+                                        <button class="dropdown-item item-small" [disabled]="!selectedIds?.length"
+                                            (click)="exportExcel.emit(selectedIds)">
+                                            <i class="mdi mdi-file-excel icon-small me-1"></i> Excel
+                                        </button>
+
+                                        <button class="dropdown-item item-small" [disabled]="!selectedIds?.length"
+                                            (click)="exportPdf.emit(selectedIds)">
+                                            <i class="mdi mdi-file-pdf-box icon-small me-1"></i> PDF
+                                        </button>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

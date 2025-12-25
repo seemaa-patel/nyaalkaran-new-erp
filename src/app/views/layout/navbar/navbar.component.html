@@ -1,0 +1,329 @@
+<nav class="navbar">
+  <a href="" class="sidebar-toggler" (click)="toggleSidebar($event)">
+    <i class="feather icon-menu"></i>
+  </a>
+  <div class="navbar-content">
+    <form class="search-form">
+      <div class="input-group">
+        <!-- <div class="input-group-text">
+          <i class="feather icon-search"></i>
+        </div> -->
+        <!-- <input type="text" class="form-control" id="navbarForm" placeholder="Search here..."> -->
+      </div>
+    </form>
+    <ul class="navbar-nav">
+      <!-- <li class="nav-item" ngbDropdown>
+        <a class="nav-link" ngbDropdownToggle id="languageDropdown" role="button">
+          <img src="assets/images/flags/us.svg" class="wd-20 me-1" title="us" alt="us">
+          <span class="fw-bold ms-1 me-1 d-none d-md-inline-block">English</span>
+        </a>
+        <div ngbDropdownMenu aria-labelledby="languageDropdown">
+          <a ngbDropdownItem class="py-2"> <img src="assets/images/flags/us.svg" class="wd-20 me-1" title="us" alt="us">
+            <span class="ms-1"> English </span></a>
+          <a ngbDropdownItem class="py-2"> <img src="assets/images/flags/fr.svg" class="wd-20 me-1" title="fr" alt="fr">
+            <span class="ms-1"> French </span></a>
+          <a ngbDropdownItem class="py-2"> <img src="assets/images/flags/de.svg" class="wd-20 me-1" title="de" alt="de">
+            <span class="ms-1"> German </span></a>
+          <a ngbDropdownItem class="py-2"> <img src="assets/images/flags/pt.svg" class="wd-20 me-1" title="pt" alt="pt">
+            <span class="ms-1"> Portuguese </span></a>
+          <a ngbDropdownItem class="py-2"> <img src="assets/images/flags/es.svg" class="wd-20 me-1" title="es" alt="es">
+            <span class="ms-1"> Spanish </span></a>
+        </div>
+      </li> -->
+      <li class="nav-item nav-apps" ngbDropdown>
+        <a class="nav-link" ngbDropdownToggle id="appsDropdown">
+          <i class="link-icon feather icon-grid"></i>
+        </a>
+        <div ngbDropdownMenu class="px-0" aria-labelledby="appsDropdown">
+          <div class="px-3 py-2 d-flex align-items-center justify-content-between border-bottom">
+            <p class="mb-0 fw-bold">Web Apps</p>
+            <!-- <a href="javascript:;" class="text-muted">Edit</a> -->
+          </div>
+          <div class="row g-3">
+
+            <!-- Word -->
+            <div class="col-4 text-center">
+              <a href="https://www.office.com/launch/word" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/000000/microsoft-word-2019.png" class="mb-1" width="42">
+                <div class="small">Word</div>
+              </a>
+            </div>
+
+            <!-- Excel -->
+            <div class="col-4 text-center">
+              <a href="https://www.office.com/launch/excel" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/000000/microsoft-excel-2019.png" class="mb-1" width="42">
+                <div class="small">Excel</div>
+              </a>
+            </div>
+
+            <!-- PowerPoint -->
+            <div class="col-4 text-center">
+              <a href="https://www.office.com/launch/powerpoint" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/000000/microsoft-powerpoint-2019.png" class="mb-1" width="42">
+                <div class="small">PowerPoint</div>
+              </a>
+            </div>
+
+            <!-- OneNote -->
+            <div class="col-4 text-center">
+              <a href="https://www.office.com/launch/onenote" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/000000/microsoft-onenote-2019.png" class="mb-1" width="42">
+                <div class="small">OneNote</div>
+              </a>
+            </div>
+
+            <!-- Teams -->
+            <div class="col-4 text-center">
+              <a href="https://teams.microsoft.com" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/000000/microsoft-teams.png" class="mb-1" width="42">
+                <div class="small">Teams</div>
+              </a>
+            </div>
+
+            <!-- Outlook -->
+            <div class="col-4 text-center">
+              <a href="https://outlook.office.com/mail" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/microsoft-outlook-2019.png" class="mb-1" width="42">
+                <div class="small">Outlook</div>
+              </a>
+            </div>
+
+            <div class="col-4 text-center">
+              <a href="https://sharepoint.com" target="_blank" class="text-decoration-none text-dark">
+                <img src="https://img.icons8.com/color/48/microsoft-sharepoint-2019.png" width="42">
+                <div class="small">SharePoint</div>
+              </a>
+            </div>
+
+
+          </div>
+
+          <div class="px-3 py-2 d-flex align-items-center justify-content-center border-top">
+            <a href="" (click)="false">View all</a>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item nav-messages" ngbDropdown>
+        <a class="nav-link" ngbDropdownToggle id="messageDropdown">
+          <i class="link-icon feather icon-bell"></i>
+        </a>
+        <div ngbDropdownMenu class="px-0" aria-labelledby="messageDropdown">
+          <div class="px-3 py-2 d-flex align-items-center justify-content-between border-bottom">
+            <p>9 New Messages</p>
+            <a href="" (click)="false" class="text-muted">Clear all</a>
+          </div>
+          <div class="p-1">
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="user">
+              </div>
+              <div class="d-flex justify-content-between flex-grow-1">
+                <div class="me-4">
+                  <p>Leonardo Payne</p>
+                  <p class="tx-12 text-muted">Project status</p>
+                </div>
+                <p class="tx-12 text-muted">2 min ago</p>
+              </div>
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="user">
+              </div>
+              <div class="d-flex justify-content-between flex-grow-1">
+                <div class="me-4">
+                  <p>Carl Henson</p>
+                  <p class="tx-12 text-muted">Client meeting</p>
+                </div>
+                <p class="tx-12 text-muted">30 min ago</p>
+              </div>
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="user">
+              </div>
+              <div class="d-flex justify-content-between flex-grow-1">
+                <div class="me-4">
+                  <p>Jensen Combs</p>
+                  <p class="tx-12 text-muted">Project updates</p>
+                </div>
+                <p class="tx-12 text-muted">1 hrs ago</p>
+              </div>
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="user">
+              </div>
+              <div class="d-flex justify-content-between flex-grow-1">
+                <div class="me-4">
+                  <p>Amiah Burton</p>
+                  <p class="tx-12 text-muted">Project deatline</p>
+                </div>
+                <p class="tx-12 text-muted">2 hrs ago</p>
+              </div>
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="user">
+              </div>
+              <div class="d-flex justify-content-between flex-grow-1">
+                <div class="me-4">
+                  <p>Yaretzi Mayo</p>
+                  <p class="tx-12 text-muted">New record</p>
+                </div>
+                <p class="tx-12 text-muted">5 hrs ago</p>
+              </div>
+            </a>
+          </div>
+          <div class="px-3 py-2 d-flex align-items-center justify-content-center border-top">
+            <a href="" (click)="false">View all</a>
+          </div>
+        </div>
+      </li>
+      <!-- <li class="nav-item nav-notifications" ngbDropdown>
+        <a class="nav-link" ngbDropdownToggle id="notificationDropdown">
+          <i class="link-icon feather icon-bell"></i>
+          <div class="indicator">
+            <div class="circle"></div>
+          </div>
+        </a>
+        <div ngbDropdownMenu class="px-0" aria-labelledby="notificationDropdown">
+          <div class="px-3 py-2 d-flex align-items-center justify-content-between border-bottom">
+            <p>6 New Notifications</p>
+            <a href="" (click)="false" class="text-muted">Clear all</a>
+          </div>
+          <div class="p-1">
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="wd-30 ht-30 d-flex align-items-center justify-content-center bg-primary rounded-circle me-3">
+                <i class="feather icon-gift icon-sm text-white"></i>
+              </div>
+              <div class="flex-grow-1 me-2">
+                <p>New Order Recieved</p>
+                <p class="tx-12 text-muted">30 min ago</p>
+              </div>	
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="wd-30 ht-30 d-flex align-items-center justify-content-center bg-primary rounded-circle me-3">
+                <i class="feather icon-alert-circle icon-sm text-white"></i>
+              </div>
+              <div class="flex-grow-1 me-2">
+                <p>Server Limit Reached!</p>
+                <p class="tx-12 text-muted">1 hrs ago</p>
+              </div>	
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="wd-30 ht-30 d-flex align-items-center justify-content-center bg-primary rounded-circle me-3">
+                <img class="wd-30 ht-30 rounded-circle" src="https://via.placeholder.com/30x30" alt="userr">
+              </div>
+              <div class="flex-grow-1 me-2">
+                <p>New customer registered</p>
+                <p class="tx-12 text-muted">2 sec ago</p>
+              </div>	
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="wd-30 ht-30 d-flex align-items-center justify-content-center bg-primary rounded-circle me-3">
+                <i class="feather icon-layers icon-sm text-white"></i>
+              </div>
+              <div class="flex-grow-1 me-2">
+                <p>Apps are ready for update</p>
+                <p class="tx-12 text-muted">5 hrs ago</p>
+              </div>	
+            </a>
+            <a href="" (click)="false" class="dropdown-item d-flex align-items-center py-2">
+              <div class="wd-30 ht-30 d-flex align-items-center justify-content-center bg-primary rounded-circle me-3">
+                <i class="feather icon-download icon-sm text-white"></i>
+              </div>
+              <div class="flex-grow-1 me-2">
+                <p>Download completed</p>
+                <p class="tx-12 text-muted">6 hrs ago</p>
+              </div>	
+            </a>
+          </div>
+          <div class="px-3 py-2 d-flex align-items-center justify-content-center border-top">
+            <a href="" (click)="false">View all</a>
+          </div>
+        </div>
+      </li> -->
+      <li class="nav-item nav-profile" ngbDropdown>
+        <a class="nav-link" ngbDropdownToggle id="profileDropdown">
+          <img class="wd-30 ht-30 rounded-circle" [src]="employeePhotoUrl" alt="profile">
+          <!-- <img class="wd-30 ht-30 rounded-circle" src="assets/images/others/404.svg" alt="profile"> -->
+        </a>
+
+
+        <div ngbDropdownMenu class="p-0" aria-labelledby="profileDropdown" style="width: 330px;">
+
+          <!-- Top Profile Section -->
+          <div class="d-flex align-items-center p-3" style="background:hwb(180 98% 2%);">
+            <img [src]="employeePhotoUrl" class="me-3" width="70" height="70" alt="Employee Photo" />
+            <div>
+              <h6 class="mb-1 fw-bold">{{userName}}</h6>
+              <p class="mb-1 small text-muted">{{email}}</p>
+              <p class="mb-0 small text-muted">User ID: {{userId}}</p>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="px-3 py-2 border-bottom">
+            <div class="row g-2">
+              <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 btn-sm">
+                  <i class="feather icon-user me-1"></i> My Account
+                </button>
+              </div>
+              <div class="col-6">
+                <button class="btn btn-outline-danger w-100 btn-sm" (click)="onLogout($event)">
+                  <i class="feather icon-log-out me-1"></i> Sign Out
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-2 mt-2">
+              <div class="col-6">
+                <button class="btn w-100 btn-sm" style="background:#e6d2aa;">
+                  <i class="feather icon-credit-card me-1"></i> Subscription
+                </button>
+              </div>
+              <div class="col-6">
+                <button class="btn w-100 btn-sm btn-outline-secondary">
+                  <i class="feather icon-settings me-1"></i> Admin Console
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Remote Work -->
+          <div class="p-3">
+            <h6 class="fw-bold mb-2">Remote Work</h6>
+
+            <div class="d-flex align-items-center mb-3">
+              <button class="btn btn-success btn-sm me-3" (click)="startTimer()" [disabled]="isRunning || isStopped">
+                Check-in
+              </button>
+
+              <button class="btn btn-danger btn-sm me-3" (click)="stopTimer()" [disabled]="!isRunning">
+                Stop
+              </button>
+
+              <h6 class="mb-0">{{ elapsedTime }}</h6>
+            </div>
+
+
+            <!-- Availability -->
+            <div class="d-flex align-items-center">
+              <span class="me-2">
+                <span class="badge rounded-circle p-2 bg-success"></span>
+              </span>
+              <select class="form-select form-select-sm w-50">
+                <option>Available</option>
+                <option>Busy</option>
+                <option>Away</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</nav>

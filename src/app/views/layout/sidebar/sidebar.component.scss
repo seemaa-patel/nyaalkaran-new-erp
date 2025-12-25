@@ -1,0 +1,339 @@
+/* Parent item */
+.sidebar-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3px 0;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+
+/* Perfect icon container */
+.icon-box {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #cfd4da;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* Hover animation */
+.sidebar-nav .nav-item:hover .icon-box {
+    transform: translateY(-5px) scale(1.08);
+    border-color: #3a7bfd;
+    box-shadow: 0 6px 18px rgba(0, 123, 255, 0.25);
+}
+
+/* ICON INSIDE THE BOX */
+.icon-box i {
+    font-size: 22px !important;
+    line-height: 1;
+    color: #555;
+    transition: 0.3s ease;
+}
+
+/* Icon hover glow */
+.sidebar-nav .nav-item:hover i {
+    transform: scale(1.18);
+    color: #000;
+}
+
+/* Labels */
+.sidebar-nav .nav-item span {
+    font-size: 10px;
+    color: #666;
+    margin-top: 6px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.sidebar-nav .nav-item:hover span {
+    color: #000;
+    transform: translateY(2px);
+}
+
+/* More/Less Button */
+.more-less-btn {
+    text-align: center;
+    font-size: 12px;
+    color: #444;
+    padding: 8px 0;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s ease;
+    border-radius: 10px;
+}
+
+.more-less-btn:hover {
+    background: #f8f9fa;
+    color: #000;
+    transform: scale(1.08);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Second sidebar styling */
+.sub-sidebar {
+    position: absolute;
+    top: 0;
+    left: 250px;
+    /* width of main sidebar */
+    width: 250px;
+    height: 100%;
+    background: #f8f9fa;
+    border-left: 1px solid #ddd;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sub-sidebar.open {
+    transform: translateX(0);
+}
+
+.sub-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.sub-sidebar-header h5 {
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sub-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sub-sidebar li {
+    padding: 10px;
+}
+
+.sub-sidebar li a {
+    text-decoration: none;
+    color: #333;
+}
+
+.sub-sidebar li a:hover {
+    color: #007bff;
+}
+
+.right-modal {
+    position: fixed;
+        top: 60px !important;
+        left: 250px !important;
+        /* match your sidebar width */
+        width: 185px;
+        height: 100%;
+    background-color: #D3EDF7;
+            border-left: 1px solid #e3e3e3;
+        transform: translateX(-100%);
+        transition: transform 0.28s ease-in-out;
+        z-index: 1001;
+        overflow-y: auto;
+        padding-bottom: 20px;
+        box-shadow: -4px 0 18px rgba(0, 0, 0, 0.08);
+}
+.right-modal.open {
+    transform: translateX(0);
+}
+.right-modal-header {
+    display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+}
+.right-modal-header h5 {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+    font-weight: 600;
+}
+.modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: #666;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.close-btn:hover {
+    color: #000;
+    transform: scale(1.15);
+}
+
+.divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 0;
+}
+
+.right-modal-body {
+    padding: 12px 18px;
+}
+.right-modal-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.right-modal-body li {
+    padding:0px;
+    // border-bottom: 1px dashed #0d0c0c;
+}
+.right-modal-body li a {
+    text-decoration: none;
+    font-size: 13.5px;
+    color: #444;
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+.right-modal-body li a:hover {
+    background: #f8f8f9;
+    color: #121313;
+    transform: translateX(4px);
+}
+
+.right-modal-body li a:active {
+    background: #d9e7ff;
+    color: #003cba;
+    transform: translateX(2px);
+}
+.menu-section-title {
+    font-weight: 600;
+    margin: 12px 0 6px;
+    font-size: 14px;
+    color: #444;
+}
+
+.sub-list {
+    list-style: none;
+    padding-left: 14px;
+    margin: 0;
+}
+
+.sub-list li {
+    margin:0px;
+}
+
+.sub-list a {
+    font-size: 14px;
+    text-decoration: none;
+    color: #1976d2;
+    display: inline-block;
+    padding: 4px 2px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.sub-list a:hover {
+    background: #e8f1ff;
+    color: #0d47a1;
+}
+@keyframes popupEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes popupExit {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+}
+.right-modal closing {
+    animation: popupExit 0.22s ease-in-out;
+}
+.sidebar-nav .nav-item.active-menu-item .icon-box {
+    background-color: #9fa0a1;
+    /* background for clicked icon */
+    color: #fff;
+    /* icon color white */
+    border-color: #3a7bfd;
+    /* optional border color */
+}
+.menu-section {
+    margin-bottom: 8px;
+}
+
+.menu-section-header {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    padding: 8px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-section-header:hover {
+    color: #0d47a1;
+}
+
+.arrow {
+    border: solid #555;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 4px;
+    transform: rotate(45deg);
+    transition: 0.25s ease;
+}
+
+.arrow.open {
+    transform: rotate(-135deg);
+}
+
+.sub-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease-in-out;
+    padding-left: 12px;
+}
+
+.sub-list.show {
+    max-height: 300px;
+    /* enough space for items */
+}

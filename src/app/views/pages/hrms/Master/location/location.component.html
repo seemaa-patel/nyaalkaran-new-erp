@@ -1,0 +1,61 @@
+<!-- <app-report-card [title]="'Location List'" [selectedIds]="selectedRowIds" (delete)="deleteMultipleSelected($event)"
+    (exportExcel)="exportSelectedExcel($event)" (exportPdf)="exportSelectedPdf($event)" (add)="addUser()">
+</app-report-card>
+
+
+
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <app-report-table [columns]="columns" [data]="displayedLocations" [isLoading]="isLoading"
+                    [selectedIds]="selectedRowIds" [activeTab]="activeTab" [showActiveInactive]="true"
+                    idField="locationId" (selectAllChange)="selectAllRows($event)"
+                    (rowSelectChange)="onSelectionChanged($event.checked, $event.id)"
+                    (edit)="editIconClick($event.locationId)" (statusToggle)="toggleStatus($event)"
+                    (tabChange)="setActiveTab($event)" [totalRecords]="totalRecords" [totalPages]="totalPages"
+                    [pageSize]="pageSize" [currentPage]="currentPage" [pageSizes]="pageSizes"
+                    (pageSizeChange)="onPageSizeChanged($event)" (pageChange)="onPageChanged($event)"
+                    (firstPage)="onFirstPage()" (lastPage)="onLastPage()" (previousPageSet)="onPreviousPageSet()"
+                    (nextPageSet)="onNextPageSet()" (sortChange)="onSort($event)" (groupChange)="onGroup($event)">
+                </app-report-table>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+<app-report-card [title]="'Location List'" [selectedIds]="selectedRowIds" (exportExcel)="exportSelectedExcel($event)"
+    (exportPdf)="exportSelectedPdf($event)" (add)="addUser()">
+</app-report-card>
+
+
+
+<!-- Table Responsive with Loader -->
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <app-report-table [columns]="columns" [data]="displayedLocations" [isLoading]="isLoading"
+                    (multidelete)="onMultipleDelete()" [filteredColumns]="filteredColumns"
+                    [selectedIds]="selectedRowIds" idField="locationId" [activeTab]="activeTab"
+                    [showActiveInactive]="true" (tabChange)="setActiveTab($event)"
+                    (selectAllChange)="selectAllRows($event)"
+                    (rowSelectChange)="onSelectionChanged($event.checked, $event.id)"
+                    (edit)="editIconClick($event.locationId)" (statusToggle)="toggleStatus($event)"
+                    [totalRecords]="totalRecords" [pageSize]="pageSize" [currentPage]="currentPage"
+                    [totalPages]="totalPages" [pageSizes]="pageSizes" (pageSizeChange)="onPageSizeChanged($event)"
+                    (pageChange)="onPageChanged($event)" (firstPage)="onFirstPage()" (lastPage)="onLastPage()"
+                    (previousPageSet)="onPreviousPageSet()" (nextPageSet)="onNextPageSet()"
+                    (filterChange)="applyFilter($event)" [showFilter]="showFilterPanel"
+                    (selectedFiltersChange)="selectedFilters = $event" [selectedFilters]="selectedFilters"
+                    (sortChange)="onSort($event)" (groupChange)="onGroup($event)" [detailData]="expandedDetails"
+                    (rowExpand)="onRowExpand($event)" (delete)="deleteLocation($event.locationId)"
+                    (action)="handleMoreAction($event)">
+                </app-report-table>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,128 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <ng-container *ngIf="desktopToggle">
+    <img src="assets/images/shivam-logo2.jpg" class="sidebar-brand nobleui-logo wd-95 me-1" title="us" alt="us">
+    </ng-container>
+    <!-- <a routerLink="/" class="sidebar-brand nobleui-logo">
+      Noble<span>UI</span>
+    </a> -->
+    <div class="sidebar-toggler not-active" #sidebarToggler (click)="toggleSidebar($event)" (click)="closeRightModal()">
+    <ng-container *ngIf="!desktopToggle">
+      <img src="assets/images/shivam-logo2.jpg" class=" wd-95 me-1" title="us" alt="us">
+    </ng-container>
+      <!-- <span></span>
+      <span></span>
+      <span></span> -->
+    </div>
+
+  </div>
+  <div class="sidebar-body" (mouseenter)="operSidebarFolded()" (mouseleave)="closeSidebarFolded()" [perfectScrollbar]>
+    <ul class="sidebar-nav metismenu" id="sidebar-menu" #sidebarMenu>
+      <!-- <ng-container *ngFor="let item of menuItems "> -->
+      <ng-container *ngFor="let item of (showAllItems ? menuItems : menuItems.slice(0, 35))">
+      <li class="nav-item" [ngClass]="{'active-menu-item': selectedMenuItem === item}" *ngIf="item.isTitle" (click)="toggleSidebar($event)"
+        (click)="openRightMenu($event, item); selectedMenuItem = item">
+        <i *ngIf="item.icon" [class]="item.icon + ' icon-box'"></i>
+        <span class="item-label">{{ item.label }}</span>
+      </li>
+
+      </ng-container>
+      <div class="more-less-btn" *ngIf="menuItems.length > 5" (click)="toggleMore()">
+        <i [ngClass]="showAllItems ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"></i>
+      </div>
+
+
+
+    </ul>
+  </div>
+</nav>
+<div class="right-modal" *ngIf="showRightModal" [ngStyle]="{ top: popupPosition.top, left: popupPosition.left }">
+
+  <div class="right-modal-header">
+    <h5 class="modal-title">{{ selectedApp?.[0]?.appName }} Menu</h5>
+    <button class="close-btn" (click)="closeRightModal()" (click)="toggleSidebar($event)">&times;</button>
+  </div>
+
+  <div class="divider"></div>
+
+<div class="right-modal-body">
+
+  <div class="menu-section" *ngFor="let item of selectedApp">
+
+    <!-- CLICKABLE HEADER -->
+    <div class="menu-section-header" (click)="toggleSection(item.label)">
+      <span>{{ item.label }}</span>
+      <i class="arrow" [ngClass]="{'open': openedSection === item.label}"></i>
+    </div>
+
+    <!-- DROPDOWN LIST -->
+    <ul class="sub-list" [ngClass]="{'show': openedSection === item.label}">
+      <li *ngFor="let sub of item.subItems">
+        <a [routerLink]="sub.link" (click)="closeRightModal(); toggleSidebar($event)">
+          {{ sub.label }}
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+</div>
+
+
+</div>
+
+
+<!-- <div class="right-modal" [class.open]="showRightModal">
+  <div class="right-modal-header">
+    <h5>{{ selectedApp?.[0]?.appName }} Menu</h5>
+    <button class="close-btn" (click)="closeRightModal()">&times;</button>
+  </div>
+  <div class="right-modal-body">
+    <ul>
+      <ng-container *ngFor="let item of selectedApp">
+        <li *ngFor="let sub of item.subItems">
+          <a [routerLink]="sub.link">{{ sub.label }}</a>
+        </li>
+      </ng-container>
+    </ul>
+  </div>
+</div> -->
+
+<!-- Overlay -->
+<!-- <div class="modal-overlay" *ngIf="showRightModal" (click)="closeRightModal()"></div> -->
+<!-- <nav class="settings-sidebar">
+  <div class="sidebar-body">
+    <a href="" class="settings-sidebar-toggler" (click)="toggleSettingsSidebar($event)">
+      <i class="icon feather icon-settings"></i>
+    </a>
+    <h6 class="text-muted mb-2">Sidebar:</h6>
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="form-check form-check-inline">
+        <label class="form-check-label">
+          <input type="radio" class="form-check-input" name="sidebarThemeSettings"
+            (change)="onSidebarThemeChange($event)" id="sidebarLight" value="sidebar-light" checked>
+          <i class="input-frame"></i>
+          Light
+        </label>
+      </div>
+      <div class="form-check form-check-inline">
+        <label class="form-check-label">
+          <input type="radio" class="form-check-input" name="sidebarThemeSettings"
+            (change)="onSidebarThemeChange($event)" id="sidebarDark" value="sidebar-dark">
+          <i class="input-frame"></i>
+          Dark
+        </label>
+      </div>
+    </div>
+    <div class="theme-wrapper">
+      <h6 class="text-muted mb-2">Light Theme:</h6>
+      <a class="theme-item active" href="https://www.nobleui.com/angular/template/demo1/">
+        <img src="assets/images/screenshots/light.jpg" alt="light theme">
+      </a>
+      <h6 class="text-muted mb-2">Dark Theme:</h6>
+      <a class="theme-item" href="https://www.nobleui.com/angular/template/demo2/">
+        <img src="assets/images/screenshots/dark.jpg" alt="dark theme">
+      </a>
+    </div>
+  </div>
+</nav> -->

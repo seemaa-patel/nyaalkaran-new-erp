@@ -1,0 +1,1516 @@
+<div class="form-wrapper">
+    <div class="col-12 sticky-top-panel">
+        <div class="card card-header-only">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div class="path-text">
+                    {{ path | titlecase }}
+                </div>
+                
+                <button type="button" class="close-btn" (click)="goBack()">
+                    &times;
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Main Form Card -->
+<div class="col-12 ">
+    <div class="card">
+        <h4 class="card-title mb-0 text-left m-2 mt-2 flex-grow-1 ">
+            Employee Form
+        </h4>
+        <hr>
+    <form [formGroup]="EmployeeForms" class="container py-1">
+    
+        <!-- ===================== NEW JOINING SECTION ====================== -->
+        <div class="card mb-4">
+            <div class="card-header bg-default text-black fw-bold" (click)="toggleCard('newJoiningDetails')">New Joining Details</div>
+            <div class="card-body row g-3" *ngIf="openCards.newJoiningDetails">
+
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Employee Id</label>
+                        <input type="text" class="form-control" formControlName="employeeId" readOnly>
+                    </div>
+                    <div *ngIf="EmployeeForms.get('employeeId')?.invalid &&
+                                (EmployeeForms.get('employeeId')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Employee Id.
+                        </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">First Name</label>
+                        <input type="text" class="form-control" formControlName="firstName">
+                    </div>
+                    <div *ngIf="EmployeeForms.get('firstName')?.invalid &&
+                                (EmployeeForms.get('firstName')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter First Name.
+                        </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Middle Name</label>
+                        <input type="text" class="form-control" formControlName="middleName">
+                    </div>
+                    <div *ngIf="EmployeeForms.get('middleName')?.invalid &&
+                                (EmployeeForms.get('middleName')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Middle Name.
+                        </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Last Name</label>
+                        <input type="text" class="form-control" formControlName="lastName">
+                    </div>
+                    <div *ngIf="EmployeeForms.get('lastName')?.invalid &&
+                                (EmployeeForms.get('lastName')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Last Name.
+                        </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Email</label>
+                        <input type="email" class="form-control" formControlName="email">
+                    </div>
+                    <div *ngIf="EmployeeForms.get('email')?.invalid &&
+                                (EmployeeForms.get('email')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Email.
+                        </div>
+                </div>
+
+                    <div class="col-md-4">
+                        <div class="form-inline-control">
+                            <label>Gender</label>
+                    
+                            <div class="dropdown custom-dropdown w-100" [class.show]="genderDropdownOpen">
+                                <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleGenderDropdown()">
+                                    {{ selectedGenderName || 'Select Gender' }}
+                                </button>
+                    
+                                <ul class="dropdown-menu w-100 p-2" [class.show]="genderDropdownOpen">
+                    
+                                    <!-- Search -->
+                                    <input type="text" class="form-control mb-2" placeholder="Search..."
+                                        [formControl]="searchGenderControl" />
+                    
+                                    <!-- Items -->
+                                    <li *ngFor="let item of filteredGenders">
+                                        <a class="dropdown-item" (click)="selectGender(item)">
+                                            {{ item.name }}
+                                        </a>
+                                    </li>
+                    
+                                    <!-- Add New -->
+                                    <!-- <li>
+                                                            <a class="dropdown-item add-new" (click)="openAddNewGender()">
+                                                                ➕ Add New Gender
+                                                            </a>
+                                                        </li> -->
+                    
+                                </ul>
+                            </div>
+                    
+                            <!-- Error -->
+                            <div class="error" *ngIf="EmployeeForms.get('gender')?.invalid &&
+                                                           (EmployeeForms.get('gender')?.touched || submitted)">
+                                This field is mandatory. Select a gender.
+                            </div>
+                        </div>
+                    
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-inline-control">
+                            <label>Marital Status</label>
+                    
+                            <div class="dropdown custom-dropdown w-100" [class.show]="maritalDropdownOpen">
+                                <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleMaritalDropdown()">
+                                    {{ selectedMaritalStatusName || 'Select Marital Status' }}
+                                </button>
+                    
+                                <ul class="dropdown-menu w-100 p-2" [class.show]="maritalDropdownOpen">
+                    
+                                    <!-- Search -->
+                                    <input type="text" class="form-control mb-2" placeholder="Search..."
+                                        [formControl]="searchMaritalControl" />
+                    
+                                    <!-- List -->
+                                    <li *ngFor="let item of filteredMaritalStatuses">
+                                        <a class="dropdown-item" (click)="selectMaritalStatus(item)">
+                                            {{ item.name }}
+                                        </a>
+                                    </li>
+                    
+                                    <!-- Add New -->
+                    
+                    
+                                </ul>
+                            </div>
+                    
+                            <!-- Error -->
+                            <div class="error" *ngIf="EmployeeForms.get('marritalStatus')?.invalid &&
+                                                        (EmployeeForms.get('marritalStatus')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div>
+                        </div>
+                    
+                    </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Location Name <span class="mandatory">*</span></label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="locationDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleLocationDropdown()">
+                                {{ EmployeeForms.get('locationId')?.value || 'Select Location' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="locationDropdownOpen">
+                                <input type="text" class="form-control mb-2" placeholder="Search..."
+                                    [formControl]="searchLocationControl" required />
+                    
+                                <li *ngFor="let item of filteredLocations">
+                                    <a class="dropdown-item" (click)="selectLocation(item)">
+                                        {{ item.locationName }}
+                                    </a>
+                                </li>
+                    
+                                <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewLocation()">
+                                        ➕ Add New Location
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    
+                        <div class="error" *ngIf="EmployeeForms.get('locationId')?.invalid &&
+                                (EmployeeForms.get('locationId')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Designation</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="designationDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleDesignationDropdown()">
+                                {{ selectedDesignationName || 'Select Designation' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="designationDropdownOpen">
+                                <!-- Search Bar -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..."
+                                    [formControl]="searchDesignationControl" />
+                    
+                                <!-- List Items -->
+                                <li *ngFor="let item of filteredDesignations">
+                                    <a class="dropdown-item" (click)="selectDesignation(item)">
+                                        {{ item.designationName }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewDesignation()">
+                                        ➕ Add New Designation
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('designationId')?.invalid &&
+                                  (EmployeeForms.get('designationId')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Punching Code</label>
+                    <input type="text" class="form-control" formControlName="punchingCode">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Joining Date</label>
+                    <input type="date" class="form-control" formControlName="joiningDate">
+                </div>
+                <div *ngIf="EmployeeForms.get('joiningDate')?.invalid &&
+                                (EmployeeForms.get('joiningDate')?.touched || submitted)" class="error">
+                        This field is mandatory. Select Joining Date.
+                        </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Monthly Salary</label>
+                    <input type="number" class="form-control" formControlName="salaryMonthly">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Department</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="departmentDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleDepartmentDropdown()">
+                                {{ selectedDepartmentName || 'Select Department' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="departmentDropdownOpen">
+                    
+                                <!-- Search Bar -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..."
+                                    [formControl]="searchDepartmentControl">
+                    
+                                <!-- List Items -->
+                                <li *ngFor="let item of filteredDepartments">
+                                    <a class="dropdown-item" (click)="selectDepartment(item)">
+                                        {{ item.departmentName }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewDepartment()">
+                                        ➕ Add New Department
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('departmentId')?.invalid &&
+                                  (EmployeeForms.get('departmentId')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Reporting Manager</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="reportingDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleReportingDropdown()">
+                                {{ selectedReportingManagerName || 'Select Reporting Manager' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="reportingDropdownOpen">
+                    
+                                <!-- Search Bar -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..."
+                                    [formControl]="searchReportingControl" />
+                    
+                                <!-- List Items -->
+                                <li *ngFor="let item of filteredReportingManagers">
+                                    <a class="dropdown-item" (click)="selectReportingManager(item)">
+                                        {{ item.reportingToName || item.employeeName || item.fullName }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <!-- <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewReportingManager()">
+                                        ➕ Add New Reporting Manager
+                                    </a>
+                                </li> -->
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('reportingManagerId')?.invalid &&
+                                   (EmployeeForms.get('reportingManagerId')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Select Status</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="statusDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleStatusDropdown()">
+                                {{ selectedStatusName || 'Select Status' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="statusDropdownOpen">
+                    
+                                <!-- Search -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..." [formControl]="searchStatusControl" />
+                    
+                                <!-- Items -->
+                                <li *ngFor="let item of filteredStatus">
+                                    <a class="dropdown-item" (click)="selectStatus(item)">
+                                        {{ item.name }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <!-- <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewStatus()">
+                                        ➕ Add New Status
+                                    </a>
+                                </li> -->
+                    
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('employeeStatusCode')?.invalid &&
+                                   (EmployeeForms.get('employeeStatusCode')?.touched || submitted)">
+                            This field is mandatory. Select a status.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Annexure Code</label>
+                    <input type="text" class="form-control" formControlName="annexureCode">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Exit Date</label>
+                    <input type="date" class="form-control" formControlName="exitDate">
+                </div>
+                </div>
+    
+                <!-- <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Full Name</label>
+                    <input type="text" class="form-control" formControlName="employeeFullName">
+                </div>
+                </div> -->
+    
+            
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Blood Group</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="bloodDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleBloodDropdown()">
+                                {{ selectedBloodGroupName || 'Select Blood Group' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="bloodDropdownOpen">
+                    
+                                <!-- Search -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..." [formControl]="searchBloodControl" />
+                    
+                                <!-- List -->
+                                <li *ngFor="let item of filteredBloodGroups">
+                                    <a class="dropdown-item" (click)="selectBloodGroup(item)">
+                                        {{ item.name }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <!-- <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewBloodGroup()">
+                                        ➕ Add New Blood Group
+                                    </a>
+                                </li> -->
+                    
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('bloodGroup')?.invalid &&
+                                    (EmployeeForms.get('bloodGroup')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Birth Date</label>
+                    <input type="date" class="form-control" formControlName="birthDate">
+                </div>
+                <div *ngIf="EmployeeForms.get('birthDate')?.invalid &&
+                                (EmployeeForms.get('birthDate')?.touched || submitted)" class="error">
+                        This field is mandatory. Select Birth Date.
+                        </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Mobile Number</label>
+                    <input type="text" class="form-control" formControlName="mobileNumber">
+                </div>
+                <div *ngIf="EmployeeForms.get('mobileNumber')?.invalid &&
+                                (EmployeeForms.get('mobileNumber')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Mobile Number.
+                        </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Office Phone</label>
+                    <input type="text" class="form-control" formControlName="officeNumber">
+                </div>
+                </div>
+    
+             
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Aadhar Card No</label>
+                        <input class="form-control" formControlName="aadharCardNo">
+                    </div>
+                    <div *ngIf="EmployeeForms.get('aadharCardNo')?.invalid &&
+                                (EmployeeForms.get('aadharCardNo')?.touched || submitted)" class="error">
+                        This field is mandatory. Enter Aadhar Card No.
+                        </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Aadhar File</label>
+                
+                        <div class="file-upload-wrapper compact-upload">
+                
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="fileInputAadhar.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Aadhar File</span>
+                            </div>
+                
+                            <input type="file" #fileInputAadhar class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onAadharFileSelected($event)" />
+                
+                            <!-- Selected File Preview -->
+                            <div class="selected-file" *ngIf="selectedAadharFileName">
+                                <i class="fa fa-file"></i>
+                                {{ selectedAadharFileName }}
+                                <button type="button" class="remove-btn" (click)="removeAadharFile()">✖</button>
+                            </div>
+                
+                        </div>
+                
+                        <!-- Set File Path In Form -->
+                        <input type="hidden" formControlName="aadharFilePath" />
+                    </div>
+                 
+                </div>
+                
+
+            <div class="col-md-4">
+                <div class="form-inline-control">
+                    <label>Employee Photo</label>
+            
+                    <div class="file-upload-wrapper compact-upload">
+                        <!-- Upload Box -->
+                        <div class="upload-box" (click)="photoInput.click()">
+                            <i class="fa fa-cloud-upload upload-icon"></i>
+                            <span>{{ employeePhotoName || 'Click to Upload Employee Photo' }}</span>
+                        </div>
+            
+                        <input type="file" #photoInput class="d-none" accept=".jpg,.jpeg,.png"
+                            (change)="onEmployeePhotoSelected($event)" />
+                    </div>
+            
+                    <!-- Hidden control -->
+                    <input type="hidden" formControlName="photoFilePath" />
+                </div>
+            </div>
+
+
+                    <div class="col-md-4">
+                        <div class="form-inline-control">
+                            <label class="">Leave Balance</label>
+                            <input class="form-control" formControlName="leaveBalance">
+                        </div>
+                    </div>
+    
+            </div>
+            <div class="text-end m-3" *ngIf="openCards.newJoiningDetails">
+                <button type="submit" class="btn btn-primary px-4" (click)="onSubmit()">
+                    Save
+                </button>
+
+            </div>
+        </div>
+    
+        <!-- ===================== CURRENT PERMANENT ADDRESS ====================== -->
+        <div class="card mb-4">
+            <div class="card-header bg-default text-black fw-bold"  (click)="toggleCard('currentAddress')">Current & Permanent Address</div>
+            <div class="card-body row g-3" *ngIf="openCards.currentAddress">
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Address Line 1</label>
+                    <input class="form-control" formControlName="currentAddressLine1">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Address Line 2</label>
+                        <input class="form-control" formControlName="currentAddressLine2">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">City</label>
+                    <input class="form-control" formControlName="currentCity">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">State</label>
+                    <input class="form-control" formControlName="currentState">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Zip Code</label>
+                    <input class="form-control" formControlName="currentZipCode">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Country</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="countryDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleCountryDropdown()">
+                                {{ selectedCountryName || 'Select Country' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="countryDropdownOpen">
+                                <!-- Search Bar -->
+                                <input type="text" class="form-control mb-2" placeholder="Search..." [formControl]="searchCountryControl" />
+                    
+                                <!-- List Items -->
+                                <li *ngFor="let item of filteredCountryList">
+                                    <a class="dropdown-item" (click)="selectCountry(item)">
+                                        {{ item.name }}
+                                    </a>
+                                </li>
+                    
+                                <!-- Add New -->
+                                <!-- <li>
+                                    <a class="dropdown-item add-new" (click)="openAddNewCountry()">
+                                        ➕ Add New Country
+                                    </a>
+                                </li> -->
+                            </ul>
+                        </div>
+                    
+                        <!-- Error -->
+                        <div class="error" *ngIf="EmployeeForms.get('currentCountry')?.invalid &&
+                            (EmployeeForms.get('currCountry')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+                <!-- Copy Checkbox -->
+                <div class="col-md-4 d-flex align-items-center">
+                    <input type="checkbox" formControlName="copyToPermanentAddress" (change)="copyAddress($event)" class="form-check-input me-2">
+                    <label class="form-check-label">Copy to Permanent Address</label>
+                </div>
+
+                <hr>
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label class="">Address Line 1</label>
+                                    <input class="form-control" formControlName="permanentAddressLine1">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label class="">Address Line 2</label>
+                                    <input class="form-control" formControlName="permanentAddressLine2">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label class="">City</label>
+                                    <input class="form-control" formControlName="permanentCity">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label class="">State</label>
+                                    <input class="form-control" formControlName="permanentState">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label class="">Zip Code</label>
+                                    <input class="form-control" formControlName="permanentZipCode">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-inline-control">
+                                    <label>Country</label>
+                            
+                                    <div class="dropdown custom-dropdown w-100" [class.show]="permCountryDropdownOpen">
+                                        <button class="form-control dropdown-toggle text-start" type="button" (click)="togglePermCountryDropdown()">
+                                            {{ selectedPermCountryName || 'Select Country' }}
+                                        </button>
+                            
+                                        <ul class="dropdown-menu w-100 p-2" [class.show]="permCountryDropdownOpen">
+                                            <!-- Search Bar -->
+                                            <input type="text" class="form-control mb-2" placeholder="Search..."
+                                                [formControl]="searchPermCountryControl" />
+                            
+                                            <!-- List Items -->
+                                            <li *ngFor="let item of filteredPermCountryList">
+                                                <a class="dropdown-item" (click)="selectPermCountry(item)">
+                                                    {{ item.name }}
+                                                </a>
+                                            </li>
+                            
+                                            <!-- Add New -->
+                                            <!-- <li>
+                                                                <a class="dropdown-item add-new" (click)="openAddNewPermCountry()">
+                                                                    ➕ Add New Country
+                                                                </a>
+                                                            </li> -->
+                                        </ul>
+                                    </div>
+                            
+                                    <!-- Error -->
+                                    <div class="error" *ngIf="EmployeeForms.get('permanentCountry')?.invalid &&
+                                                        (EmployeeForms.get('permanentCountry')?.touched || submitted)">
+                                        This field is mandatory. Select a value.
+                                    </div>
+                                </div>
+                            
+                            </div>
+    
+            </div>
+            <div class="text-end m-3" *ngIf="openCards.currentAddress">
+                <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSave()">
+                    Save Address
+                </button>
+            
+            </div>
+        </div>
+    <!-- ===================== BANK DETAILS ====================== -->
+    <div class="card mb-4">
+        <div class="card-header bg-default text-black fw-bold d-flex justify-content-between">
+            Bank Details
+            <button class="btn btn-light btn-sm" type="button" (click)="addBankRow()">
+                + Add
+            </button>
+        </div>
+    
+        <!-- Show table only if rows exist -->
+        <div class="card-body p-0" *ngIf="empBankDetailsList.length > 0">
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="80">Action</th>
+                            <th>A/c Holder Name</th>
+                            <th>Bank Name</th>
+                            <th>Account No</th>
+                            <th>IFSC</th>
+                            <th>Branch</th>
+                            <th>Passbook</th>
+                        </tr>
+                    </thead>
+    
+                    <tbody formArrayName="empBankDetailsList">
+                        <tr *ngFor="let bank of empBankDetailsList.controls; let i = index" [formGroupName]="i">
+    
+                            <td class="text-center">
+                                <button class="btn btn-danger btn-sm" type="button" (click)="removeBankRow(i)">
+                                    ✕
+                                </button>
+                            </td>
+                            <td>
+                                <input class="form-control" formControlName="accountHolderName">
+                            </td>
+    
+                            <td>
+                                <input class="form-control" formControlName="bankName">
+                            </td>
+    
+                            <td>
+                                <input type="number" class="form-control" formControlName="accountNumber">
+                            </td>
+    
+                            <td>
+                                <input class="form-control" formControlName="ifsc">
+                            </td>
+    
+                            <td>
+                                <input class="form-control" formControlName="branch">
+                            </td>
+    
+                            <td>
+                                <input type="file" class="form-control" (change)="onBankFileSelected($event, i)">
+                            </td>
+    
+                          
+    
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="text-end m-3" *ngIf="empBankDetailsList.length > 0">
+            <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSaveBankDetails()">
+                Save Bank Details
+            </button>
+        
+        </div>
+    </div>
+        <!-- ===================== PERMANENT ADDRESS ====================== -->
+        <!-- <div class="card mb-4">
+            <div class="card-header bg-default text-black fw-bold" (click)="toggleCard('permanentAddress')">Permanent Address</div>
+            <div class="card-body row g-3" *ngIf="openCards.permanentAddress">
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Address Line 1</label>
+                    <input class="form-control" formControlName="permAddressLine1">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Address Line 2</label>
+                    <input class="form-control" formControlName="permAddressLine2">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">City</label>
+                    <input class="form-control" formControlName="permCity">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">State</label>
+                    <input class="form-control" formControlName="permState">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Zip Code</label>
+                    <input class="form-control" formControlName="permZipCode">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label>Country</label>
+                    
+                        <div class="dropdown custom-dropdown w-100" [class.show]="permCountryDropdownOpen">
+                            <button class="form-control dropdown-toggle text-start" type="button" (click)="togglePermCountryDropdown()">
+                                {{ selectedPermCountryName || 'Select Country' }}
+                            </button>
+                    
+                            <ul class="dropdown-menu w-100 p-2" [class.show]="permCountryDropdownOpen">
+                                <input type="text" class="form-control mb-2" placeholder="Search..."
+                                    [formControl]="searchPermCountryControl" />
+                    
+                                <li *ngFor="let item of filteredPermCountryList">
+                                    <a class="dropdown-item" (click)="selectPermCountry(item)">
+                                        {{ item.name }}
+                                    </a>
+                                </li>
+                    
+                            
+                            </ul>
+                        </div>
+                    
+                        <div class="error" *ngIf="EmployeeForms.get('permCountry')?.invalid &&
+                            (EmployeeForms.get('permCountry')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+
+                </div>
+    
+            </div>
+        </div> -->
+    
+        <!-- ===================== PERSONAL DOCUMENTS ====================== -->
+        <div class="card mb-4">
+            <div class="card-header bg-default text-black fw-bold" (click)="toggleCard('personalDocuments')">Personal Documents</div>
+            <div class="card-body row g-3" *ngIf="openCards.personalDocuments">
+    
+            
+    
+            
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">PF UAN Number</label>
+                    <input class="form-control" formControlName="pfUanNumber">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">PAN Number</label>
+                    <input class="form-control" formControlName="panNumber">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                            <label class="">PAN File</label>
+                        
+                            <div class="file-upload-wrapper compact-upload">
+                        
+                                <!-- Upload Box -->
+                                <div class="upload-box" (click)="fileInputPan.click()">
+                                    <i class="fa fa-cloud-upload upload-icon"></i>
+                                    <span>Click to Upload PAN File</span>
+                                </div>
+                        
+                                <input type="file" #fileInputPan class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                    (change)="onPanFileSelected($event)" />
+                        
+                                <!-- Selected File Preview -->
+                                <div class="selected-file" *ngIf="selectedPanFileName">
+                                    <i class="fa fa-file"></i>
+                                    {{ selectedPanFileName }}
+                                    <button type="button" class="remove-btn" (click)="removePanFile()">✖</button>
+                                </div>
+                        
+                            </div>
+                        
+                            <!-- Hidden formControl to store file path -->
+                            <input type="hidden" formControlName="panCardFileNamePath" />
+                        </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Driving License</label>
+                        <input class="form-control" formControlName="drivingLicense">
+                    </div>
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">License File</label>
+                    
+                        <div class="file-upload-wrapper compact-upload">
+                    
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="fileInputLicense.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload License File</span>
+                            </div>
+                    
+                            <input type="file" #fileInputLicense class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onLicenseFileSelected($event)" />
+                    
+                            <!-- Selected File Preview -->
+                            <div class="selected-file" *ngIf="selectedLicenseFileName">
+                                <i class="fa fa-file"></i>
+                                {{ selectedLicenseFileName }}
+                                <button type="button" class="remove-btn" (click)="removeLicenseFile()">✖</button>
+                            </div>
+                    
+                        </div>
+                    
+                        <!-- Hidden formControl -->
+                        <input type="hidden" formControlName="licenseFile" />
+                    </div>
+
+                </div>
+    
+         
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                            <label class="">Fitness Certificate</label>
+                        
+                            <div class="file-upload-wrapper compact-upload">
+                        
+                                <!-- Upload Box -->
+                                <div class="upload-box" (click)="fitnessInput.click()">
+                                    <i class="fa fa-cloud-upload upload-icon"></i>
+                                    <span>Click to Upload Fitness Certificate</span>
+                                </div>
+                        
+                                <input type="file" #fitnessInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                    (change)="onFitnessCertSelected($event)" />
+                        
+                                <!-- Preview Box (Only filename shown) -->
+                                <div class="file-preview" *ngIf="fitnessCertFileName">
+                                    <i class="fa fa-file"></i>
+                                    <span>{{ fitnessCertFileName }}</span>
+                        
+                                    <button type="button" class="remove-btn" (click)="removeFitnessCert()">✖</button>
+                                </div>
+                            </div>
+                        
+                            <!-- Hidden form control -->
+                            <input type="hidden" formControlName="fitnessCertificateFile" />
+                        </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Police Verification</label>
+                    
+                        <div class="file-upload-wrapper compact-upload">
+                    
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="policeInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Police Verification</span>
+                            </div>
+                    
+                            <input type="file" #policeInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onPoliceVerificationSelected($event)" />
+                    
+                            <!-- Preview -->
+                            <div class="file-preview" *ngIf="policeVerificationFileName">
+                                <i class="fa fa-file"></i>
+                                <span>{{ policeVerificationFileName }}</span>
+                                <button type="button" class="remove-btn" (click)="removePoliceVerification()">✖</button>
+                            </div>
+                        </div>
+                    
+                        <!-- Hidden control -->
+                        <input type="hidden" formControlName="policeVerificationFile" />
+                    </div>
+
+                </div>
+    
+                <div class="col-md-4">
+                    <div class="form-inline-control">
+                        <label class="">Gratuity Nomination</label>
+                    
+                        <div class="file-upload-wrapper compact-upload">
+                    
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="gratuityInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Gratuity Nomination</span>
+                            </div>
+                    
+                            <input type="file" #gratuityInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onGratuityNominationSelected($event)" />
+                    
+                            <!-- Preview -->
+                            <div class="file-preview" *ngIf="gratuityNominationFileName">
+                                <i class="fa fa-file"></i>
+                                <span>{{ gratuityNominationFileName }}</span>
+                                <button type="button" class="remove-btn" (click)="removeGratuityNomination()">✖</button>
+                            </div>
+                        </div>
+                    
+                        <!-- Hidden form control -->
+                        <input type="hidden" formControlName="gratuityNominationFile">
+                    </div>
+
+                </div>
+    
+            </div>
+
+            <div class="text-end m-3" *ngIf="openCards.personalDocuments">
+                <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSavePersonalDocuments()">
+                    Save
+                </button>
+                </div>
+            
+        </div>
+    
+        <!-- ===================== PREVIOUS ORGANIZATION ====================== -->
+        <div class="card mb-4">
+            <div class="card-header bg-default text-dark fw-bold" (click)="toggleCard('previousOrganizationDetails')">Previous Organization Details</div>
+            <div class="card-body row g-3" *ngIf="openCards.previousOrganizationDetails">
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Organization Name</label>
+                    <input class="form-control" formControlName="organizationName">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Designation</label>
+                    <input class="form-control" formControlName="designation">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Start Date</label>
+                    <input type="date" class="form-control" formControlName="startDate">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">End Date</label>
+                    <input type="date" class="form-control" formControlName="endDate">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Annual CTC</label>
+                    <input type="number" class="form-control" formControlName="annualCtc">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <!-- <div class="form-inline-control">
+                    <label class="">Relieving Letter</label>
+                    <input class="form-control" formControlName="relievingLetter">
+                </div> -->
+                        <div class="form-inline-control">
+                            <label class="">Relieving Letter</label>
+                        
+                            <div class="file-upload-wrapper compact-upload">
+                        
+                                <!-- Upload Box -->
+                                <div class="upload-box" (click)="relievingInput.click()">
+                                    <i class="fa fa-cloud-upload upload-icon"></i>
+                                    <span>Click to Upload Relieving Letter</span>
+                                </div>
+                        
+                                <input type="file" #relievingInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                    (change)="onRelievingLetterSelected($event)" />
+                        
+                                <!-- Preview -->
+                                <div class="file-preview" *ngIf="relievingLetterFileName">
+                                    <i class="fa fa-file"></i>
+                                    <span>{{ relievingLetterFileName }}</span>
+                                    <button type="button" class="remove-btn" (click)="removeRelievingLetter()">✖</button>
+                                </div>
+                            </div>
+                        
+                            <!-- Hidden form control -->
+                            <input type="hidden" formControlName="relievingLetter">
+                        </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <!-- <div class="form-inline-control">
+                    <label class="">Bank Statement</label>
+                    <input class="form-control" formControlName="bankStatement">
+                </div> -->
+                <div class="form-inline-control">
+                    <label class="">Bank Statement</label>
+                
+                    <div class="file-upload-wrapper compact-upload">
+                
+                        <!-- Upload Box -->
+                        <div class="upload-box" (click)="bankStatementInput.click()">
+                            <i class="fa fa-cloud-upload upload-icon"></i>
+                            <span>Click to Upload Bank Statement</span>
+                        </div>
+                
+                        <input type="file" #bankStatementInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                            (change)="onBankStatementSelected($event)" />
+                
+                        <!-- Preview -->
+                        <div class="file-preview" *ngIf="bankStatementFileName">
+                            <i class="fa fa-file"></i>
+                            <span>{{ bankStatementFileName }}</span>
+                            <button type="button" class="remove-btn" (click)="removeBankStatement()">✖</button>
+                        </div>
+                    </div>
+                
+                    <!-- Hidden form control -->
+                    <input type="hidden" formControlName="bankStatement">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <!-- <div class="form-inline-control">
+                    <label class="">Experience Letter</label>
+                    <input class="form-control" formControlName="experienceLetter">
+                </div> -->
+                <div class="form-inline-control">
+                    <label class="">Experience Letter</label>
+                
+                    <div class="file-upload-wrapper compact-upload">
+                
+                        <!-- Upload Box -->
+                        <div class="upload-box" (click)="experienceLetterInput.click()">
+                            <i class="fa fa-cloud-upload upload-icon"></i>
+                            <span>Click to Upload Experience Letter</span>
+                        </div>
+                
+                        <input type="file" #experienceLetterInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                            (change)="onExperienceLetterSelected($event)" />
+                
+                        <!-- Preview -->
+                        <div class="file-preview" *ngIf="experienceLetterFileName">
+                            <i class="fa fa-file"></i>
+                            <span>{{ experienceLetterFileName }}</span>
+                            <button type="button" class="remove-btn" (click)="removeExperienceLetter()">✖</button>
+                        </div>
+                    </div>
+                
+                    <!-- Hidden form control -->
+                    <input type="hidden" formControlName="experienceLetter">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <!-- <div class="form-inline-control">
+                    <label class="">Resignation Letter</label>
+                    <input class="form-control" formControlName="resignationLetter">
+                </div> -->
+                    <div class="form-inline-control">
+                        <label class="">Resignation Letter</label>
+                    
+                        <div class="file-upload-wrapper compact-upload">
+                    
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="resignationLetterInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Resignation Letter</span>
+                            </div>
+                    
+                            <input type="file" #resignationLetterInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onResignationLetterSelected($event)" />
+                    
+                            <!-- Preview -->
+                            <div class="file-preview" *ngIf="resignationLetterFileName">
+                                <i class="fa fa-file"></i>
+                                <span>{{ resignationLetterFileName }}</span>
+                                <button type="button" class="remove-btn" (click)="removeResignationLetter()">✖</button>
+                            </div>
+                        </div>
+                    
+                        <!-- Hidden form control -->
+                        <input type="hidden" formControlName="resignationLetter">
+                    </div>
+                </div>
+    
+            </div>
+            <div class="text-end m-3" *ngIf="openCards.previousOrganizationDetails">
+                <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSavePreviousOrganizationDetails()">
+                    Save
+                </button>
+            </div>
+        </div>
+        
+    <!-- ===================== EDUCATION DETAILS ====================== -->
+<!-- ===================== EDUCATION DETAILS ====================== -->
+<div class="card mb-4">
+    <div class="card-header bg-default text-black fw-bold d-flex justify-content-between" (click)="toggleCard('educationDetails')">
+        Education Details
+        <button class="btn btn-light btn-sm" type="button" (click)="addEduRow()">
+            + Add
+        </button>
+    </div>
+
+    <!-- Table visible ONLY when rows exist -->
+    <div class="card-body p-0" *ngIf="educationDetailsList.length > 0 && openCards.educationDetails">
+        <div class="table-responsive">
+            <table class="table table-bordered mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="80">Action</th>
+                        <th>Qualification</th>
+                        <th>Course</th>
+                        <th>%</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Institute</th>
+                        <!-- <th>Certificate</th> -->
+                    </tr>
+                </thead>
+
+                <tbody formArrayName="educationDetailsList">
+                    <tr *ngFor="let edu of educationDetailsList.controls; let i = index" [formGroupName]="i">
+<td class="text-center">
+    <button class="btn btn-danger btn-sm" type="button" (click)="removeEduRow(i)">
+        ✕
+    </button>
+</td>
+                        <td><input class="form-control" formControlName="qualificationType"></td>
+                        <td><input class="form-control" formControlName="courseName"></td>
+                        <td><input type="number" class="form-control" formControlName="percentage"></td>
+                        <td><input type="date" class="form-control" formControlName="startDate"></td>
+                        <td><input type="date" class="form-control" formControlName="endDate"></td>
+                        <td><input class="form-control" formControlName="institute"></td>
+
+                        <!-- <td>
+                            <input type="file" class="form-control" (change)="onFileSelected($event, i)">
+                        </td> -->
+
+                       
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="text-end m-3" *ngIf="educationDetailsList.length > 0">
+        <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSaveEducationDetails()">
+            Save Education Details
+        </button>
+    
+    </div>
+</div>
+
+
+
+        <!-- ===================== DECLARATION ====================== -->
+        <div class="card mb-4">
+            <div class="card-header bg-default text-black fw-bold" (click)="toggleCard('declarationDetails')">Declaration</div>
+            <div class="card-body row g-3" *ngIf="openCards.declarationDetails">
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Declaration Date</label>
+                    <input type="date" class="form-control" formControlName="declarationDate">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <div class="form-inline-control">
+                    <label class="">Declaration Location</label>
+                    <input class="form-control" formControlName="declarationLocation">
+                </div>
+                </div>
+    
+                <div class="col-md-4">
+                        <!-- <div class="form-inline-control">
+                    <label class="">Signature File Path</label>
+                    <input class="form-control" formControlName="empSignatureFilepath">
+                </div> -->
+                    <div class="form-inline-control">
+                        <label class="">Signature File</label>
+                    
+                        <div class="file-upload-wrapper compact-upload">
+                    
+                            <!-- Upload Box -->
+                            <div class="upload-box" (click)="signatureInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Signature File</span>
+                            </div>
+                    
+                            <input type="file" #signatureInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onSignatureSelected($event)" />
+                    
+                            <!-- Preview -->
+                            <div class="file-preview" *ngIf="signatureFileName">
+                                <i class="fa fa-file"></i>
+                                <span>{{ signatureFileName }}</span>
+                                <button type="button" class="remove-btn" (click)="removeSignature()">✖</button>
+                            </div>
+                        </div>
+                    
+                        <!-- Hidden form control -->
+                        <input type="hidden" formControlName="signatureFile">
+                    </div>
+                </div>
+    
+               
+    
+            </div>
+            <div class="text-end m-3" *ngIf="openCards.declarationDetails">
+                <button type="submit" class="btn btn-primary px-4" (click)="onSubmitSaveDeclarationDetails()">
+                    Save Education Details
+                </button>
+            
+            </div>
+        </div>
+    
+        <!-- SUBMIT BUTTON -->
+        <div class="text-end">
+            <button class="btn btn-primary px-4" [disabled]="EmployeeForms.invalid">Submit</button>
+        </div>
+    
+    </form>
+    </div>
+</div>
+
+
+<div class="accordion-container">
+    <div class="accordion-item" *ngFor="let section of sections; let i = index">
+
+        <div class="accordion-header" (click)="toggleSection(i)">
+            <span class="title" (click)="toggleSection(i)">
+                {{ section.title }}
+            </span>
+
+            <div class="actions">
+                <!-- ADD BUTTON -->
+                <button class="icon-btn plus" (click)="onAddClick(section.key, $event, section)" [disabled]="additionalDisable">
+                    +
+                </button>
+
+                <!-- TOGGLE BUTTON -->
+                <button class="icon-btn arrow" (click)="toggleSection(i)">
+                    <span>{{ section.open ? '⌄' : '›' }}</span>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="accordion-body" *ngIf="section.open">
+            <ng-container [ngSwitch]="section.key">
+
+                <!-- NOMINEE -->
+                <div *ngSwitchCase="'nominee'">
+                    <div class="table-scroll">
+                        <table class="table table-bordered" *ngIf="nomineeData.length > 0">
+                            <thead>
+                                <tr>
+                                    <!-- ✅ FIXED COLUMN -->
+                                    <th style="width: 60px;">Action</th>
+
+                                    <!-- Dynamic columns -->
+                                    <th *ngFor="let col of nomineeColumns">
+                                        {{ col | titlecase }}
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let row of nomineeData; let i = index">
+                                    <!-- ✅ EDIT ICON CELL -->
+                                    <td class="text-center">
+                                        <i class="fa fa-edit" style="cursor: pointer; color: #0d6efd;"
+                                            (click)="onEditNominee(row, i)"></i>
+                                    </td>
+
+                                    <!-- Dynamic data -->
+                                    <td *ngFor="let col of nomineeColumns">
+                                        {{ row[col] }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <p *ngIf="nomineeData.length === 0">No nominee details found</p>
+                </div>
+
+                <!-- TRAINING -->
+                <div *ngSwitchCase="'training'">
+                    <div class="table-scroll">
+                        <table class="table table-bordered" *ngIf="trainingData.length > 0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Action</th>
+                                    <th *ngFor="let col of trainingColumns">
+                                        {{ col | titlecase }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let row of trainingData">
+                                    <td class="text-center">
+                                        <i class="fa fa-edit" style="cursor: pointer; color: #0d6efd;"
+                                            (click)="onEdittraining(row, i)"></i>
+                                    </td>
+                                    <td *ngFor="let col of trainingColumns">
+                                        {{ row[col] }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p *ngIf="trainingData.length === 0">
+                        No training details found
+                    </p>
+                </div>
+
+
+                <!-- FEEDBACK -->
+                <div *ngSwitchCase="'feedback'">
+                    <div class="table-scroll">
+                        <table class="table table-bordered" *ngIf="feedbackData.length > 0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Action</th>
+                                    <th *ngFor="let col of feedbackColumns">{{ col | titlecase }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let row of feedbackData">
+                                    <td class="text-center">
+                                        <i class="fa fa-edit" style="cursor: pointer; color: #0d6efd;"
+                                            (click)="onEditfeedback(row, i)"></i>
+                                    </td>
+                                    <td *ngFor="let col of feedbackColumns">{{ row[col] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p *ngIf="feedbackData.length === 0">No feedback details found</p>
+                </div>
+
+                <!-- EXIT DETAILS -->
+                <div *ngSwitchCase="'exit'">
+                    <div class="table-scroll">
+                        <table class="table table-bordered" *ngIf="exitData.length > 0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Action</th>
+                                    <th *ngFor="let col of exitColumns">{{ col | titlecase }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let row of exitData">
+                                    <td class="text-center">
+                                        <i class="fa fa-edit" style="cursor: pointer; color: #0d6efd;"
+                                            (click)="onEditexit(row, i)"></i>
+                                    </td>
+                                    <td *ngFor="let col of exitColumns">{{ row[col] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p *ngIf="exitData.length === 0">No exit details found</p>
+                </div>
+
+            </ng-container>
+        </div>
+
+    </div>
+</div>

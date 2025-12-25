@@ -1,0 +1,288 @@
+<div class="col-12">
+    <div class="card card-header-only">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <!-- LEFT SIDE: PATH -->
+            <div class="path-text">
+                {{ path | titlecase }}
+            </div>
+
+            <!-- CENTER: TITLE -->
+            <!-- <h4 class="card-title mb-0 text-center flex-grow-1">
+                Nominee
+            </h4> -->
+
+            <!-- RIGHT: CLOSE BUTTON -->
+            <button type="button" class="close-btn" (click)="goBack()">
+                &times;
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+
+            <h4 class="card-title mb-3">Exit Details</h4>
+
+            <form class="form-sample" [formGroup]="ExitDetailsForm" (ngSubmit)="onSubmit()">
+
+                <div class="row">
+
+                    <!-- Employee ID -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Employee ID</label>
+                            <input type="number" class="form-control" formControlName="employeeId" />
+                        </div>
+                    </div>
+
+                    <!-- Joining Date -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Joining Date</label>
+                            <input type="date" class="form-control" formControlName="joiningDate" />
+                        </div>
+                    </div>
+
+                    <!-- Designation -->
+                    <div class="col-md-4 mb-4">
+                        <!-- <div class="form-inline-control">
+                            <label>Designation <span class="mandatory">*</span></label>
+                            <select class="form-control" formControlName="empDesignation">
+                                <option value="">Select Option</option>
+                            </select>
+                        </div> -->
+                        <div class="form-inline-control">
+                            <label>Designation</label>
+                        
+                            <div class="dropdown custom-dropdown w-100" [class.show]="designationDropdownOpen">
+                                <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleDesignationDropdown()">
+                                    {{ selectedDesignationName || 'Select Designation' }}
+                                </button>
+                        
+                                <ul class="dropdown-menu w-100 p-2" [class.show]="designationDropdownOpen">
+                                    <!-- Search Bar -->
+                                    <input type="text" class="form-control mb-2" placeholder="Search..."
+                                        [formControl]="searchDesignationControl" />
+                        
+                                    <!-- List Items -->
+                                    <li *ngFor="let item of filteredDesignations">
+                                        <a class="dropdown-item" (click)="selectDesignation(item)">
+                                            {{ item.designationName }}
+                                        </a>
+                                    </li>
+                        
+                                    <!-- Add New -->
+                                    <li>
+                                        <a class="dropdown-item add-new" (click)="openAddNewDesignation()">
+                                            ➕ Add New Designation
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        
+                            <!-- Error -->
+                            <div class="error" *ngIf="ExitDetailsForm.get('empDesignation')?.invalid &&
+                                                          (ExitDetailsForm.get('empDesignation')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Separation Date -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Separation Date</label>
+                            <input type="date" class="form-control" formControlName="separationDate" />
+                        </div>
+                    </div>
+
+                    <!-- Interviewer -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Interviewer</label>
+                            <input type="text" class="form-control" formControlName="interviewerName" />
+                        </div>
+                    </div>
+
+                    <!-- Reason for Leaving -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Reason for Leaving</label>
+                            <input type="text" class="form-control" formControlName="reasonLeaving" />
+                        </div>
+                    </div>
+
+                    <!-- Employee Status -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Employee Status</label>
+                            <select class="form-control" formControlName="employeeStatus">
+                                <option value="">Select Option</option>
+                                <option value="terminated">Terminated</option>
+                                <option value="resigned">Resigned</option>
+                                <option value="deceased">Deceased</option>
+                                <option value="retirement">Retirement</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Resignation Letter -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Resignation Letter</label>
+                            <!-- file upload here -->
+                            <div class="file-upload-wrapper compact-upload">
+                                <div class="upload-box" (click)="fileInputResignationLetter.click()">
+                                    <i class="fa fa-cloud-upload upload-icon"></i>
+                                    <span>Click to Upload Resignation Letter</span>
+                                </div>
+                            
+                                <input type="file" #fileInputResignationLetter class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                    (change)="onResignationFileSelected($event)" />
+
+                                <div class="selected-file" *ngIf="selectedResignationFileName">
+                                    <i class="fa fa-file"></i>
+                                    {{ selectedResignationFileName }}
+                                    <button type="button" class="remove-btn" (click)="removeResignationFile()">✖</button>
+                                </div>
+                            </div>
+                            
+                            <input type="hidden" formControlName="resignationLetterFile" />
+                        </div>
+                    </div>
+
+                    <!-- Handover Work -->
+                <div class="col-md-4 mb-4">
+                    <div class="form-inline-control">
+                        <label>Handover Work</label>
+                
+                        <div class="file-upload-wrapper compact-upload">
+                            <div class="upload-box" (click)="handoverInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Handover Work</span>
+                            </div>
+                
+                            <input type="file" #handoverInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onHandoverFileSelected($event)" />
+                
+                            <div class="selected-file" *ngIf="handoverWorkFileName">
+                                <i class="fa fa-file"></i>
+                                {{ handoverWorkFileName }}
+                                <button type="button" class="remove-btn" (click)="removeHandoverFile()">✖</button>
+                            </div>
+                        </div>
+                
+                        <input type="hidden" formControlName="handoverWorkFile" />
+                    </div>
+                </div>
+
+                    <!-- Form 16 -->
+                <div class="col-md-4 mb-4">
+                    <div class="form-inline-control">
+                        <label>Form 16 <span class="mandatory">*</span></label>
+                
+                        <div class="file-upload-wrapper compact-upload">
+                            <div class="upload-box" (click)="form16Input.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Form 16</span>
+                            </div>
+                
+                            <input type="file" #form16Input class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onForm16FileSelected($event)" />
+                
+                            <div class="selected-file" *ngIf="form16FileName">
+                                <i class="fa fa-file"></i>
+                                {{ form16FileName }}
+                                <button type="button" class="remove-btn" (click)="removeForm16File()">✖</button>
+                            </div>
+                        </div>
+                
+                        <input type="hidden" formControlName="form16File" />
+                    </div>
+                </div>
+
+
+                    <!-- Declaration Letter -->
+                <div class="col-md-4 mb-4">
+                    <div class="form-inline-control">
+                        <label>Declaration Letter</label>
+                
+                        <div class="file-upload-wrapper compact-upload">
+                            <div class="upload-box" (click)="declarationInput.click()">
+                                <i class="fa fa-cloud-upload upload-icon"></i>
+                                <span>Click to Upload Declaration Letter</span>
+                            </div>
+                
+                            <input type="file" #declarationInput class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                (change)="onDeclarationFileSelected($event)" />
+                
+                            <div class="selected-file" *ngIf="declarationFileName">
+                                <i class="fa fa-file"></i>
+                                {{ declarationFileName }}
+                                <button type="button" class="remove-btn" (click)="removeDeclarationFile()">✖</button>
+                            </div>
+                        </div>
+                
+                        <input type="hidden" formControlName="declarationLetterFile" />
+                    </div>
+                </div>
+
+
+                    <!-- Handover Assets -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Handover Assets</label>
+                            <select class="form-control" formControlName="isHandoverAsset">
+                                <option value="">Select Option</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Notice Period -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Notice Period Followed</label>
+                            <select class="form-control" formControlName="isNoticePeriodServed">
+                                <option value="">Select Option</option>
+                                <option value="true">Followed</option>
+                                <option value="false">Not Followed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Resignation Submitted -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Resignation Letter Submitted</label>
+                            <select class="form-control" formControlName="isResignLetterSubmitted">
+                                <option value="">Select Option</option>
+                                <option value="true">Submitted</option>
+                                <option value="false">Not Submitted</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="card-body text-center">
+                    <button type="text" class="btn btn-primary btn-block">
+                        {{ buttonLabel }}
+                    </button>
+                    <button type="button" class="btn btn-danger px-4 ms-3" (click)="cancel()">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

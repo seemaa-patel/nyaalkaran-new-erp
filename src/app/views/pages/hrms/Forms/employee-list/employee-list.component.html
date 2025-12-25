@@ -1,0 +1,24 @@
+<app-report-card [title]="'Employee List'" [selectedIds]="selectedRowIds" (delete)="deleteMultipleSelected($event)"
+    (exportExcel)="exportSelectedExcel($event)" (exportPdf)="exportSelectedPdf($event)" (add)="addUser()">
+</app-report-card>
+
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body" (click)="detectRowClick($event)"> 
+
+                <app-mainreport-table [columns]="columns"  [filteredColumns]="filteredColumns" [data]="displayedemployee" [isLoading]="isLoading"
+                    [selectedIds]="selectedRowIds" idField="employeeId" (selectAllChange)="selectAllRows($event)"
+                    (rowSelectChange)="onRowEvent($event); $event.stopPropagation()" (edit)="editIconClick($event); $event.stopPropagation()"
+                    (statusToggle)="toggleStatus($event); $event.stopPropagation()" (tabChange)="setActiveTab($event)"
+                    [totalRecords]="totalRecords" [totalPages]="totalPages" [pageSize]="pageSize"
+                    [currentPage]="currentPage" [pageSizes]="pageSizes" (pageSizeChange)="onPageSizeChanged($event)"
+                    (pageChange)="onPageChanged($event)" (firstPage)="onFirstPage()" (lastPage)="onLastPage()"
+                    (previousPageSet)="onPreviousPageSet()" (nextPageSet)="onNextPageSet()"
+                    (sortChange)="onSort($event)" (groupChange)="onGroup($event)">
+                </app-mainreport-table>
+
+            </div>
+        </div>
+    </div>
+</div>

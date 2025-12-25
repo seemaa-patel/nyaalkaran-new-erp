@@ -1,0 +1,181 @@
+<!-- Title Card (Separate Card Only for Heading + Close Button) -->
+<div class="col-12">
+    <div class="card card-header-only">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <!-- LEFT SIDE: PATH -->
+            <div class="path-text">
+                {{ path | titlecase }}
+            </div>
+
+            <!-- CENTER: TITLE -->
+            <h4 class="card-title mb-0 text-center flex-grow-1">
+                MASTER LOCATION
+            </h4>
+
+            <!-- RIGHT: CLOSE BUTTON -->
+            <button type="button" class="close-btn" (click)="goBack()">
+                &times;
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Main Form Card -->
+<div class="col-12 ">
+    <div class="card">
+        <div class="card-body">
+
+            <form class="form-sample" [formGroup]="LocationForms" (ngSubmit)="onSubmit()">
+                <div class="row">
+
+                    <!-- Row 1 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Location Name</label>
+                            <input type="text" class="form-control" formControlName="locationName"
+                                placeholder="Enter Location Name" />
+
+                            <!-- <div class="error" *ngIf="LocationForms.get('locationName')?.invalid &&
+                                (LocationForms.get('locationName')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <!-- Location Dropdown -->
+                    <!-- <div class="col-md-4 mb-4">
+                    <div class="form-inline-control">
+                        <label>Select Location</label>
+                
+                    <div class="dropdown custom-dropdown w-100" [class.show]="dropdownOpen">
+                        <button class="form-control dropdown-toggle text-start" type="button" (click)="toggleDropdown()">
+                            {{ LocationForms.get('locationName')?.value || 'Select Location' }}
+                        </button>
+                    
+                        <ul class="dropdown-menu w-100 p-2" [class.show]="dropdownOpen">
+                            <input type="text" class="form-control mb-2" placeholder="Search..." [formControl]="searchLocationControl" />
+                    
+                            <li *ngFor="let item of filteredLocations">
+                                <a class="dropdown-item" (click)="selectLocation(item)">
+                                    {{ item.locationName }}
+                                </a>
+                            </li>
+                    
+                            <li>
+                                <a class="dropdown-item add-new" (click)="openAddNewLocation()">
+                                    ➕ Add New Location
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                
+                        <div class="error" *ngIf="LocationForms.get('locationName')?.invalid &&
+                      (LocationForms.get('locationName')?.touched || submitted)">
+                            This field is mandatory. Select a value.
+                        </div>
+                    </div>
+                </div> -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Address 1</label>
+                            <input type="text" class="form-control" placeholder="Enter Address"
+                                formControlName="addressLine1" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Address 2</label>
+                            <input type="text" class="form-control" placeholder="Enter Address"
+                                formControlName="addressLine2" />
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>City</label>
+                            <input type="text" class="form-control" placeholder="Enter City" formControlName="city" />
+                            <!-- <div class="error" *ngIf="LocationForms.get('city')?.invalid &&
+                                (LocationForms.get('city')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>State</label>
+                            <input type="text" class="form-control" placeholder="Enter State" formControlName="state" />
+                            <!-- <div class="error" *ngIf="LocationForms.get('state')?.invalid &&
+                                (LocationForms.get('state')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Country</label>
+                            <input type="text" class="form-control" placeholder="Enter Country"
+                                formControlName="country" />
+                            <!-- <div class="error" *ngIf="LocationForms.get('country')?.invalid &&
+                                (LocationForms.get('country')?.touched || submitted)">
+                                This field is mandatory. Select a value.
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Pin Code</label>
+                            <input type="text" maxlength="6" class="form-control" placeholder="Enter Pincode"
+                                formControlName="pinCode" />
+                            <!-- <div class="error" *ngIf="LocationForms.get('pincode')?.invalid &&
+                                (LocationForms.get('pincode')?.touched || submitted)">
+                                Valid Pin Code is required.
+                            </div> -->
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="container">
+                    <div class="row justify-content-center mt-6">
+
+                        <div class="col-md-4 offset-md-4">
+                            <div class="form-group row">
+                                <div class="col-sm-9">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        {{ isEditMode ? 'Update' : 'Submit' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group row">
+                                <div class="col-sm-9">
+                                    <button type="button" class="btn btn-danger btn-block" (click)="cancle()">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

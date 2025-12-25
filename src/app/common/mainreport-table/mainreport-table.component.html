@@ -1,0 +1,313 @@
+<!-- Active / Inactive Tabs (child) -->
+<div class="row mb-2" *ngIf="showActiveInactive">
+    <div class="col-md-12 d-flex align-items-center justify-content-between">
+
+        <!-- LEFT: Header Action Panel -->
+        <div class="left-section d-flex align-items-center">
+            <div class="header-action-panel" *ngIf="showHeaderActionPanel"
+                [ngStyle]="{ left: panelX + 'px', top: panelY + 'px' }">
+
+                <div class="panel-item">Edit</div>
+                <div class="panel-item">Delete</div>
+                <div class="panel-item">Print</div>
+                <div class="panel-item">Export</div>
+            </div>
+        </div>
+
+        <!-- CENTER: Tabs -->
+        <!-- <div class="center-section d-flex justify-content-center flex-grow-1">
+            <ul class="custom-tabs m-0 p-0">
+                <li class="tab-item" [class.active]="activeTab === 'active'" (click)="changeTab('active')">Active</li>
+
+                <li class="tab-item" [class.active]="activeTab === 'inactive'" (click)="changeTab('inactive')">Inactive
+                </li>
+            </ul>
+        </div> -->
+
+        <!-- RIGHT: Filter -->
+        <div class="right-section">
+            <button class="filter-btn-modern" (click)="openFilterPanel(); $event.stopPropagation()">
+                <i class="mdi mdi-filter"></i> Filters
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- FILTER BUTTON -->
+<!-- FILTER BUTTON -->
+
+
+<!-- SLIDE-IN FILTER PANEL -->
+<div class="filter-panel" *ngIf="showFilter" [class.open]="showFilter">
+
+    <!-- Header -->
+    <div class="filter-header">
+        <h5>Search</h5>
+        <button class="btn-close" (click)="closeFilter()"></button>
+    </div>
+
+    <div class="filter-body">
+
+        <!-- Field Selection -->
+            <div class="field-list">
+                <ng-container *ngFor="let col of filteredColumns">
+                    <div class="mb-3">
+            
+                        <!-- Checkbox -->
+                        <label class="option-label">
+                            <input type="checkbox" [checked]="selectedFilters[col.fieldName]"
+                                (change)="toggleCheckbox(col.fieldName, $event)" />
+                            {{ col.displayName }}
+                        </label>
+            
+                        <!-- Field UI -->
+                        <div *ngIf="selectedFilters[col.fieldName]" class="mt-2">
+            
+                            <!-- OPERATOR DROPDOWN -->
+                            <select class="form-select form-select-sm mb-2" [(ngModel)]="selectedOperators[col.fieldName]">
+                                <option [ngValue]="null" disabled>Select operator</option>
+            
+                                <option *ngFor="let op of col.operators" [value]="op">
+                                    {{ op }}
+                                </option>
+                            </select>
+            
+                            <!-- STRING / INTEGER -->
+                            <input *ngIf="col.dataType === 'STRING' || col.dataType === 'INTEGER'"
+                                class="form-control form-control-sm" placeholder="Enter {{ col.displayName }}"
+                                [(ngModel)]="filterValues[col.fieldName]" />
+            
+                            <!-- BOOLEAN -->
+                            <select *ngIf="col.dataType === 'BOOLEAN'" class="form-select form-select-sm"
+                                [(ngModel)]="filterValues[col.fieldName]">
+                                <option [ngValue]="null" disabled>Select status</option>
+                                <option [value]="true">Active</option>
+                                <option [value]="false">Inactive</option>
+                            </select>
+            
+            
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+
+
+        <hr />
+
+        <!-- Dynamic Input Fields -->
+
+    </div>
+
+    <!-- Footer -->
+    <div class="filter-footer">
+        <button class="btn btn-primary apply-btn" (click)="applyFilters()">Apply</button>
+        <button class="btn btn-light reset-btn" (click)="resetFilters()">Reset</button>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Existing table markup -->
+<div class="table-responsive position-relative">
+
+    <!-- Loader -->
+    <div *ngIf="isLoading" class="table-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Column Panel Dropdown -->
+    <div class="column-panel" *ngIf="showColumnPanel">
+        <h6 class="fw-bold small mb-2">Show / Hide Columns</h6>
+
+        <div *ngFor="let col of tempColumns; let i = index">
+            <ng-container *ngIf="col.field !== 'srNo' 
+                && col.type !== 'checkbox' 
+                && col.type !== 'edit' 
+                && col.type !== 'status'">
+
+                <label class="d-flex align-items-center small">
+                    <input type="checkbox" [(ngModel)]="col.visible" class="me-2" />
+                    {{ col.header }}
+                </label>
+
+            </ng-container>
+        </div>
+
+        <button class="btn btn-primary small-btn" (click)="applyColumnChanges()">Done</button>
+    </div>
+
+    <!-- ACTION PANEL (MODEL) -->
+
+
+    <!-- <div class="header-action-panel" *ngIf="showHeaderActionPanel"
+        [ngStyle]="{ left: panelX + 'px', top: panelY + 'px' }">
+        <div class="panel-item">Edit</div>
+        <div class="panel-item">Delete</div>
+        <div class="panel-item">Print</div>
+        <div class="panel-item">Export</div>
+    </div> -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th *ngFor="let col of columns" [hidden]="col.visible === false" class="header-cell">
+
+                    <!-- Checkbox Column Heading -->
+                    <ng-container *ngIf="col.type === 'checkbox'; else normalHeader">
+                        <i class="mdi mdi-eye-outline eye-icon" title="Show/Hide Columns"
+                            style="margin: 6px 6px 3px 4px" (click)="toggleColumnPanel(); $event.stopPropagation()"></i>
+                        <input type="checkbox" [checked]="allSelected" (change)="onHeaderCheckboxChange($event); $event.stopPropagation()"
+                            (click)="toggleHeaderActionPanel($any($event.target).checked); $event.stopPropagation()">
+
+
+                    </ng-container>
+
+                    <!-- Normal Column Header -->
+                    <ng-template #normalHeader>
+                        <div class="header-title" (click)="toggleHeaderDropdown(col); $event.stopPropagation()">
+                            <span *ngIf="col.type !== 'edit'">{{ col.header }}</span>
+                            <i class="mdi mdi-menu-down header-dropdown-icon"></i>
+                        </div>
+
+                        <!-- HEADER DROPDOWN MENU -->
+                        <div class="header-dropdown" *ngIf="openHeader === col.field">
+
+                            <div class="dropdown-item" (click)="sortAsc(col)">
+                                Sort Ascending
+                            </div>
+
+                            <div class="dropdown-item" (click)="sortDesc(col)">
+                                Sort Descending
+                            </div>
+
+                            <div class="dropdown-item" (click)="groupByAsc(col)">
+                                Group by Ascending
+                            </div>
+
+                            <div class="dropdown-item" (click)="groupByDesc(col)">
+                                Group by Descending
+                            </div>
+
+                        </div>
+                    </ng-template>
+
+                </th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let row of data; let i = index">
+                <td *ngFor="let col of columns" [hidden]="col.visible === false">
+
+                    <!-- Checkbox Column -->
+                    <ng-container *ngIf="col.type === 'checkbox'">
+                        <div class="custom-dropdown" (click)="toggleDropdown(row); $event.stopPropagation()" [class.open]="isDropdownOpen(row)">
+                            <i class="mdi mdi-dots-vertical dots-menu"></i>
+
+                            <div class="dropdown-panel " *ngIf="isDropdownOpen(row)">
+                                <div class="dropdown-item" (click)="editRecord(row)">
+                                    Edit
+                                </div>
+                                <div class="dropdown-item delete">
+                                    Delete
+                                </div>
+                            </div>
+                        </div>
+                        <input type="checkbox" [checked]="selectedIds.includes(row?.[idField] ?? 0)" (change)="rowSelectChange.emit({
+                                checked: $any($event.target).checked,
+                                id: row?.[idField] ?? 0
+                           }); $event.stopPropagation()">
+
+
+                    </ng-container>
+
+
+                    <ng-container *ngIf="col.type === 'status'">
+                        <label class="switch">
+                            <input type="checkbox" [checked]="row[col.field!]" (change)="statusToggle.emit(row); $event.stopPropagation()" />
+                            <span class="slider round"></span>
+                        </label>
+                        <!-- <span *ngIf="row[col.field!]" class="text-success ms-1">Active</span>
+                        <span *ngIf="!row[col.field!]" class="text-danger ms-1">Inactive</span> -->
+                    </ng-container>
+
+                    <!-- SR NO -->
+                    <ng-container *ngIf="col.field === 'srNo'">
+                        {{ ((currentPage - 1) * pageSize) + (i + 1) }}
+                    </ng-container>
+
+                    <!-- Normal fields -->
+                    <ng-container *ngIf="!col.type && col.field !== 'srNo'">
+                        {{ row[col.field!] || '-' }}
+                    </ng-container>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+</div>
+<!-- Pagination Section -->
+<div class="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+
+    <div class="fw-semibold">
+        Total Records: {{ totalRecords }}
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+
+        <label for="pageSize" class="mb-0" style="font-weight:500;">Records per page:</label>
+        <select id="pageSize" class="form-select form-select-sm" style="width:70px" [ngModel]="pageSize"
+            (ngModelChange)="onPageSizeChanged($event)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+
+        <nav>
+            <ul class="pagination mb-0" style="gap:3px;">
+
+                <!-- First Page -->
+                <li class="page-item" [class.disabled]="currentPage === 1">
+                    <button class="page-link" (click)="firstPage.emit()" [disabled]="currentPage === 1">&laquo;</button>
+                </li>
+
+                <!-- Previous Set -->
+                <li class="page-item" [class.disabled]="currentPage === 1">
+                    <button class="page-link" (click)="previousPageSet.emit()"
+                        [disabled]="currentPage === 1">&lsaquo;</button>
+                </li>
+
+                <!-- Visible Page Numbers -->
+                <li class="page-item" *ngFor="let page of visiblePages">
+                    <button class="page-link" [ngClass]="{ 'active bg-primary text-white': page === currentPage }"
+                        (click)="onPageClicked(page)">
+                        {{ page }}
+                    </button>
+                </li>
+
+                <!-- Next Set -->
+                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                    <button class="page-link" (click)="nextPageSet.emit()"
+                        [disabled]="currentPage === totalPages">&rsaquo;</button>
+                </li>
+
+                <!-- Last Page -->
+                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                    <button class="page-link" (click)="lastPage.emit()"
+                        [disabled]="currentPage === totalPages">&raquo;</button>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+</div>

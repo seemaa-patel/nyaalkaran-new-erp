@@ -1,0 +1,151 @@
+<div class="col-12">
+    <div class="card card-header-only">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <!-- LEFT SIDE: PATH -->
+            <div class="path-text">
+                {{ path | titlecase }}
+            </div>
+
+            <!-- CENTER: TITLE -->
+            <!-- <h4 class="card-title mb-0 text-center flex-grow-1">
+                Nominee
+            </h4> -->
+
+            <!-- RIGHT: CLOSE BUTTON -->
+            <button type="button" class="close-btn" (click)="goBack()">
+                &times;
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+
+            <h4 class="card-title mb-3">Training Feedback</h4>
+
+            <form class="form-sample" [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+
+                <div class="row">
+
+                    <!-- Employee ID -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Employee ID</label>
+                            <input type="number" class="form-control" formControlName="employeeId" />
+                        </div>
+                    </div>
+
+                    <!-- Employee Name -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Employee Name</label>
+                            <input type="text" class="form-control" formControlName="employeeName" />
+                        </div>
+                    </div>
+
+                    <!-- Training Name -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Training Name</label>
+                            <input type="text" class="form-control" formControlName="trainingName" />
+                        </div>
+                    </div>
+
+                    <!-- Was it useful -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Was it useful</label>
+                            <select class="form-control" formControlName="isUseful">
+                                <option value="">Select Option</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Expectation Fulfilled -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Was it inline with your expectation</label>
+                            <select class="form-control" formControlName="isExpectationFulfilled">
+                                <option value="">Select Option</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action List -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Action List</label>
+                            <input type="text" class="form-control" formControlName="actionList" />
+                        </div>
+                    </div>
+
+                    <!-- Most Enjoyed -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Most enjoyed subject/session</label>
+                            <input type="text" class="form-control" formControlName="mostEnjoyedSubjects" />
+                        </div>
+                    </div>
+
+                    <!-- Least Enjoyed -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Least enjoyed subject/session</label>
+                            <input type="text" class="form-control" formControlName="leastEnjoyedSubject" />
+                        </div>
+                    </div>
+
+                    <!-- Environment Conducive -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Environment conducive to learn</label>
+                            <select class="form-control" formControlName="isEnvironmentConducive">
+                                <option value="">Select Option</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Changes -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>What would you like to change</label>
+                            <input type="text" class="form-control" formControlName="recommendedChanges" />
+                        </div>
+                    </div>
+
+                    <!-- Other Comments -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Any other comments</label>
+                            <input type="text" class="form-control" formControlName="feedbackComments" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-center mt-3">
+                    <button type="text" class="btn btn-primary btn-block">
+                        {{ buttonLabel }}
+                    </button>
+                    <button type="button" class="btn btn-danger px-4 ms-3" (click)="cancel()">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

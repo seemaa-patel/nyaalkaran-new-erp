@@ -1,0 +1,179 @@
+.master-table thead th,
+.master-table tbody td {
+    vertical-align: middle;
+    padding: 13px 10px;
+    font-size: 15px;
+    text-align: left;
+}
+
+.master-table thead th {
+    background: #f7f8fc;
+    font-weight: 600;
+    border-bottom: 1.5px solid #ebeef4;
+}
+
+.master-table tbody tr {
+    transition: background .16s;
+}
+
+.master-table tbody tr:hover td {
+    background: #f5f7fe;
+}
+
+.master-table tbody td {
+    background: #fff;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.fw-semibold {
+    font-weight: 500 !important;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #7163fe;
+}
+
+/* Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #41c464;
+}
+
+input:checked+.slider:before {
+    transform: translateX(14px);
+}
+
+/* Tabs - flat look */
+.flat-tabs .nav-link {
+    border: none !important;
+    padding: 12px 28px;
+    background: #f4f7fe;
+    color: #7163fe;
+    font-weight: 500;
+    border-radius: 11px 11px 0 0 !important;
+    transition: background .2s, color .2s;
+    margin-right: 3px;
+}
+
+.flat-tabs .nav-link.active {
+    color: #fff !important;
+    background: #7163fe !important;
+}
+
+.flat-tabs {
+    border-bottom: 2px solid #edeefd;
+    margin-bottom: 0;
+}
+
+/* Pagination Controls */
+.d-flex.align-items-center.gap-3 {
+    gap: 18px
+}
+
+.pagination .page-link {
+    min-width: 34px;
+    height: 36px;
+    border-radius: 7px !important;
+    color: #0c1050;
+    background: #f1f1fd;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background .2s, color .2s;
+    padding: 0;
+}
+
+.pagination .active,
+.pagination .page-link.active,
+.pagination .bg-primary {
+    background: #7163fe !important;
+    color: #fff !important;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #B1B3C6 !important;
+    pointer-events: none;
+    background: #f2f2fa !important;
+}
+
+.form-select-sm {
+    padding: 2px 7px;
+    font-size: 15px;
+    border-radius: 7px;
+    min-width: 60px;
+    background: #f7f8fc;
+    color: #272752;
+}
+
+/* Top action bar layout */
+.row.mb-3 .btn-group .btn {
+    margin-right: 12px;
+}
+
+.row.mb-3 .btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+.card-title {
+    font-size: 19px;
+    color: #24285c;
+}
+
+.table-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(245, 247, 255, 0.55);
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Add spinner style if needed */

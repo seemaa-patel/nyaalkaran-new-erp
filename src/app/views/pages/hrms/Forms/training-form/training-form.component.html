@@ -1,0 +1,155 @@
+<div class="col-12">
+  <div class="card card-header-only">
+    <div class="card-body d-flex justify-content-between align-items-center">
+
+      <!-- LEFT SIDE: PATH -->
+      <div class="path-text">
+        {{ path | titlecase }}
+      </div>
+
+      <!-- CENTER: TITLE -->
+      <!-- <h4 class="card-title mb-0 text-center flex-grow-1">
+                Nominee
+            </h4> -->
+
+      <!-- RIGHT: CLOSE BUTTON -->
+      <button type="button" class="close-btn" (click)="goBack()">
+        &times;
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="col-12">
+  <div class="card">
+    <div class="card-body">
+
+      <h4 class="card-title mb-3">Training Details</h4>
+
+      <form class="form-sample" [formGroup]="TrainingForm" (ngSubmit)="onSubmit()">
+
+
+
+        <div class="row">
+
+          <!-- Trainee -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Trainee</label>
+              <input type="text" class="form-control" formControlName="trainee" />
+            </div>
+          </div>
+
+          <!-- Employee ID -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Employee ID</label>
+              <input type="number" class="form-control" formControlName="employeeId" />
+            </div>
+          </div>
+
+          <!-- Training Title -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Training Title</label>
+              <input type="text" class="form-control" formControlName="trainingTitle" />
+            </div>
+          </div>
+
+          <!-- Start Date -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Start Date</label>
+              <input type="date" class="form-control" formControlName="trainingStartDate" />
+            </div>
+          </div>
+
+          <!-- End Date -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>End Date</label>
+              <input type="date" class="form-control" formControlName="trainingEndDate" />
+            </div>
+          </div>
+
+          <!-- Trainer -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Trainer</label>
+              <input type="text" class="form-control" formControlName="trainer" />
+            </div>
+          </div>
+
+          <!-- Cost -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Cost</label>
+              <input type="number" class="form-control" formControlName="cost" />
+            </div>
+          </div>
+
+          <!-- Time Period -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Time Period (Days)</label>
+              <input type="number" class="form-control" formControlName="timePeriodDays" />
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Status</label>
+              <select class="form-control" formControlName="trainingStatus">
+                <option value="">Select Status</option>
+                <option value="completed">Completed</option>
+                <option value="notCompleted">Not Completed</option>
+                <option value="hole">Hold</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Venue -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Venue</label>
+              <input type="text" class="form-control" formControlName="venue" />
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Description</label>
+              <input type="text" class="form-control" formControlName="description" />
+            </div>
+          </div>
+
+          <!-- Remarks -->
+          <div class="col-md-4 mb-4">
+            <div class="form-inline-control">
+              <label>Remarks</label>
+              <input type="text" class="form-control" formControlName="remarks" />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="card-body text-center">
+          <button type="text" class="btn btn-primary btn-block">
+            {{ buttonLabel }}
+          </button>
+          <button type="button" class="btn btn-danger px-4 ms-3" (click)="canceltraining()">
+            Cancel
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

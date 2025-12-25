@@ -1,0 +1,174 @@
+<!-- Top Action Bar -->
+<div class="row mb-3">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body py-3 px-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-danger btn-sm" [disabled]="!selectedRowIds.length"
+                            (click)="deleteMultipleSelected(selectedRowIds)">
+                            <i class="mdi mdi-delete"></i> Delete
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" [disabled]="!selectedRowIds.length"
+                            (click)="exportSelectedExcel(selectedRowIds)">
+                            <i class="mdi mdi-file-export"></i> Export
+                        </button>
+                        <button class="btn btn-outline-info btn-sm" [disabled]="!selectedRowIds.length"
+                            (click)="exportSelectedPdf(selectedRowIds)">
+                            <i class="mdi mdi-file-pdf-box"></i> PDF
+                        </button>
+                    </div>
+                    <h6 class="card-title fw-bold mb-0 mx-auto text-center">Currency Type List</h6>
+                    <div>
+                        <button class="btn btn-success btn-sm me-2" (click)="addUser()">
+                            <i class="mdi mdi-account-plus"></i> Add
+                        </button>
+                        <button class="btn btn-primary btn-sm" (click)="openModal()" title="Import">
+                            <i class="mdi mdi-file-document"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="row mb-2">
+    <div class="col-md-12">
+        <ul class="nav nav-tabs flat-tabs">
+            <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'active'" (click)="setActiveTab('active')">Active</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'inactive'"
+                    (click)="setActiveTab('inactive')">Inactive</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body py-3 px-4 position-relative">
+                <div *ngIf="isLoading" class="table-overlay">
+                    <div class="spinner"></div>
+                </div>
+                <div class="table-responsive mt-2">
+                    <table class="table shadow-none master-table">
+                        <thead>
+                            <tr>
+                                <th class="align-middle text-center">
+                                    <input type="checkbox" (change)="selectAllRows($event)">
+                                </th>
+                                <th class="align-middle">Status</th>
+                                <th class="align-middle text-center">Edit</th>
+                                <th class="align-middle">ID</th>
+                                <th class="align-middle">Currency Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="let data of (activeTab === 'active' ? activeChemicals : inactiveChemicals); let i = index">
+                                <td class="text-center">
+                                    <input type="checkbox" [checked]="isRowSelected(data.id)"
+                                        (change)="onSelectionChanged($event, data.id)">
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" [checked]="data.isActive" (change)="toggleStatus(data)">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span *ngIf="data.isActive" class="text-success ms-1 fw-semibold">Active</span>
+                                    <span *ngIf="!data.isActive" class="text-danger ms-1 fw-semibold">Inactive</span>
+                                </td>
+                                <td class="text-center">
+                                    <i class="fa fa-pencil" style="cursor:pointer; color: #23318a;"
+                                        (click)="editIconClick(data.id)"></i>
+                                </td>
+                                <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                                <td>{{ data.currencyType ?? '-' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination and page size controls -->
+                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+                    <div class="fw-semibold">Total Records: {{ totalRecords }}</div>
+                    <div class="d-flex align-items-center gap-3">
+                        <label for="pageSize" class="me-2 mb-0" style="font-weight:500;">Records per page:</label>
+                        <select id="pageSize" class="form-select form-select-sm" style="width: 65px"
+                            [(ngModel)]="pageSize" (change)="onPageSizeChanged($event)">
+                            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+                        </select>
+                        <nav>
+                            <ul class="pagination mb-0" style="gap:3px;">
+                                <li class="page-item" [class.disabled]="currentPage === 1">
+                                    <button class="page-link" (click)="onFirstPage()"
+                                        [disabled]="currentPage === 1">&laquo;</button>
+                                </li>
+                                <li class="page-item" [class.disabled]="currentPage === 1">
+                                    <button class="page-link" (click)="onPreviousPageSet()"
+                                        [disabled]="currentPage === 1">&lsaquo;</button>
+                                </li>
+                                <li class="page-item" *ngFor="let page of visiblePages">
+                                    <button class="page-link"
+                                        [ngClass]="{'active': page === currentPage, 'bg-primary text-white': page === currentPage}"
+                                        (click)="onPageChanged(page)">
+                                        {{ page }}
+                                    </button>
+                                </li>
+                                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                                    <button class="page-link" (click)="onNextPageSet()"
+                                        [disabled]="currentPage === totalPages">&rsaquo;</button>
+                                </li>
+                                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                                    <button class="page-link" (click)="onLastPage()"
+                                        [disabled]="currentPage === totalPages">&raquo;</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Modal -->
+<div class="modal" *ngIf="isModalOpen">
+    <div class="modal-content">
+        <div class="container">
+            <div class="row">
+                <div class="d-flex justify-content-between w-100">
+                    <h2>Download/Upload Excel</h2>
+                    <span class="close" (click)="closeModal()">&times;</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="mt-2">
+                    Download the excel sheet and fill it and upload, click here to download...
+                    <a (click)="downloadExcel()" style="cursor: pointer; color: darkblue;"><b>Download Template!</b></a>
+                </div>
+                <form [formGroup]="CurrencyTypeForms">
+                    <div class="mt-4">
+                        <label for="formFileLg" class="form-label">Upload excel sheet</label>
+                        <input class="form-control form-control-lg" type="file" (change)="exportData($event)"
+                            accept=".xlsx" />
+                    </div>
+                </form>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-12 d-flex justify-content-end">
+                    <button class="m-1 btn btn-primary" (click)="redirectToAnotherPage()">Import</button>
+                    <button class="m-1 btn btn-danger" (click)="closeModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="isLoading" class="table-overlay">
+    <div class="spinner"></div>
+</div>

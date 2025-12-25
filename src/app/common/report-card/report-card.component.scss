@@ -1,0 +1,112 @@
+/* Make title smaller */
+.title-small {
+    font-size: 14px;
+}
+
+/* Reduce top-bottom card padding */
+.card-body {
+    padding: 8px 12px !important;
+}
+
+/* Smaller buttons */
+.btn-xs {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+/* Smaller icons */
+.icon-small {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Small dropdown padding */
+.dropdown-menu-sm .dropdown-item {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.item-small i {
+    font-size: 14px;
+}
+.btn.btn-outline-secondary.dropdown-toggle::after {
+    display: none !important;
+}
+
+.dropdown-toggle::after {
+    display: none !important;
+}
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 0.1rem;
+  min-width: 150px;
+  z-index: 1050;
+}
+/* Submenu container */
+.dropdown-submenu {
+  position: relative;
+}
+
+/* Hide submenu by default */
+.dropdown-submenu > .submenu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 150px;
+  margin-left: 0.1rem;
+  z-index: 1050;
+}
+
+/* Show submenu ONLY on hover of Export */
+.dropdown-submenu:hover > .submenu {
+  display: block;
+}
+
+/* Prevent layout jump */
+.dropdown-menu {
+  margin-top: 0;
+}
+
+/* Cursor clarity */
+.dropdown-submenu > .dropdown-item {
+  cursor: pointer;
+}
+/* Export wrapper */
+.dropdown-submenu {
+  position: relative;
+}
+
+/* Hide submenu initially */
+.dropdown-submenu > .submenu-vertical {
+  display: none;
+  position: static;           /* ⬅ stack vertically */
+  margin-left: 12px;          /* indent under Export */
+  margin-top: 4px;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Show submenu BELOW Export */
+.dropdown-submenu:hover > .submenu-vertical {
+  display: block;
+}
+
+/* Make submenu items look nested */
+.submenu-vertical .dropdown-item {
+  padding-left: 32px;
+  font-size: 12px;
+}
+
+/* Remove arrow spacing jump */
+.dropdown-menu {
+  margin-top: 0;
+}

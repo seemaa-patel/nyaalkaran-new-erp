@@ -1,0 +1,33 @@
+<!-- Top Action Bar -->
+<app-report-card [title]="'Designation List'" [selectedIds]="selectedRowIds" (exportExcel)="exportSelectedExcel($event)"
+    (exportPdf)="exportSelectedPdf($event)" (add)="addUser()">
+</app-report-card>
+
+<!-- Table Responsive with Loader -->
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <app-report-table [columns]="columns" [data]="displayedDesignations" [isLoading]="isLoading"
+                    (multidelete)="onMultipleDelete()" [filteredColumns]="filteredColumns"
+                    [selectedIds]="selectedRowIds" idField="designationId" [activeTab]="activeTab"
+                    [showActiveInactive]="true" (tabChange)="setActiveTab($event)"
+                    (selectAllChange)="selectAllRows($event)"
+                    (rowSelectChange)="onSelectionChanged($event.checked, $event.id)"
+                    (edit)="editIconClick($event.designationId)" (statusToggle)="toggleStatus($event)"
+                    [totalRecords]="totalRecords" [pageSize]="pageSize" [currentPage]="currentPage"
+                    [totalPages]="totalPages" [pageSizes]="pageSizes" (pageSizeChange)="onPageSizeChanged($event)"
+                    (pageChange)="onPageChanged($event)" (firstPage)="onFirstPage()" (lastPage)="onLastPage()"
+                    (previousPageSet)="onPreviousPageSet()" (nextPageSet)="onNextPageSet()"
+                    (filterChange)="applyFilter($event)" [showFilter]="showFilterPanel"
+                    (selectedFiltersChange)="selectedFilters = $event" [selectedFilters]="selectedFilters"
+                    (sortChange)="onSort($event)" (groupChange)="onGroup($event)" [detailData]="expandedDetails"
+                    (rowExpand)="onRowExpand($event)" (delete)="deleteDesignation($event.designationId)"
+                    (action)="handleMoreAction($event)">
+                </app-report-table>
+
+            </div>
+        </div>
+    </div>
+</div>
