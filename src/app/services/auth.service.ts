@@ -1,11 +1,11 @@
 import { Location } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import jwtDecode from 'jwt-decode';
 import { KeycloakService } from 'keycloak-angular';
-import { ExtractService } from './extract.service';
 import { environment } from '../environment';
-import { HttpClient } from '@angular/common/http';
+import { ExtractService } from './extract.service';
 
 @Injectable({
   providedIn: 'root',
@@ -33,7 +33,7 @@ export class AuthService {
             url: 'http://192.168.5.126:8081',
             // url: 'https://nyaalkaran.in:4199',
             realm: 'ERPSystem',
-            clientId: 'api-gateway-test-new-template',
+            clientId: 'api-gateway-new-template',
           },
           initOptions: {
             onLoad: 'login-required',
@@ -65,8 +65,11 @@ export class AuthService {
             .subscribe((response: any) => {
               localStorage.setItem('email', response.email);
               localStorage.setItem('name', response.name);
-               localStorage.setItem('userId', response.userId);
-localStorage.setItem('roles', JSON.stringify(response.applications));
+              localStorage.setItem('userId', response.userId);
+              localStorage.setItem(
+                'roles',
+                JSON.stringify(response.applications)
+              );
               this.userRolesData = response.applications;
               const hasHRMS = response.applications.some(
                 (app: { appname: string }) => app.appname === 'HRMS'
@@ -81,14 +84,15 @@ localStorage.setItem('roles', JSON.stringify(response.applications));
               }
               this.getData();
               console.log('userResponse', this.userRolesData);
-               this.getLoggedInUserDetails(localStorage.getItem('userId'))
-            .subscribe((response: any) => {
-              localStorage.setItem('userPhoto', response.attributes?.profilePhotoUrl[0] || '');
-// Get and sanitize userName from localStorage
-
-
-          
-            });
+              this.getLoggedInUserDetails(
+                localStorage.getItem('userId')
+              ).subscribe((response: any) => {
+                localStorage.setItem(
+                  'userPhoto',
+                  response.attributes?.profilePhotoUrl[0] || ''
+                );
+                // Get and sanitize userName from localStorage
+              });
             });
         }
 
@@ -119,7 +123,7 @@ localStorage.setItem('roles', JSON.stringify(response.applications));
   clearToken(): void {
     localStorage.removeItem('keycloakToken');
   }
-      getLoggedInUserDetails(id: any) {
+  getLoggedInUserDetails(id: any) {
     const url = `${environment.httpuserDetails}` + id;
     return this.http.get<any>(url);
   }

@@ -26,7 +26,10 @@ export class MainreportTableComponent {
   filters: any = {};
   filteredData: any[] = [];
   openRowId: any = null;
-
+  @Output() multiedit = new EventEmitter<void>();
+  @Output() multidelete = new EventEmitter<void>();
+  @Output() print = new EventEmitter<void>();
+  @Output() export = new EventEmitter<void>();
   showColumnPanel = false;
   @Output() viewSelected = new EventEmitter<number[]>();
   allSelected = false;
@@ -41,8 +44,8 @@ export class MainreportTableComponent {
   @Input() idField: string = 'id'; // dynamic unique id key (locationId / userId etc.)
 
   @Input() filteredColumns: any[] = [];
-
-
+  @Output() rowExpand = new EventEmitter<number | null>();
+  @Output() delete = new EventEmitter<any>();
   @Output() selectAllChange: any = new EventEmitter<boolean>();
   @Output() selectedFiltersChange = new EventEmitter<any>();
   @Output() rowSelectChange = new EventEmitter<any>();
@@ -74,9 +77,9 @@ export class MainreportTableComponent {
   panelX = 0;
   panelY = 0;
 
-selectedOperators: any = {};
-filterValues: { [key: string]: any } = {}; // Store the values entered for each column
-routePage: any = '';
+  selectedOperators: any = {};
+  filterValues: { [key: string]: any } = {}; // Store the values entered for each column
+  routePage: any = '';
 
   onRowCheckboxChange(event: any, id: number) {
     const checked = event.target.checked;
@@ -93,6 +96,69 @@ routePage: any = '';
 
     this.allSelected = checked; // update header checkbox state
     this.selectAllChange.emit(checked); // send to parent
+  }
+
+  expandedRow: any = null;
+
+  // Inside ReportTableComponent
+  selectedRow: any = null;
+  toggleRowDetails(row: any) {
+    const isClosing = this.expandedRow === row;
+
+    this.selectedRow = isClosing ? null : row;
+    this.expandedRow = isClosing ? null : row;
+
+    // 🔥 Emit ID to parent
+    if (!isClosing) {
+      this.rowExpand.emit(row[this.idField]);
+    } else {
+      this.rowExpand.emit(null);
+    }
+  }
+  @Input() detailData: any = null;
+  // Close modal via modal close button
+  closeModal() {
+    this.expandedRow = null;
+    this.detailData = null;
+    this.selectedRow = null;
+  }
+  // { key: string | number, value: any }
+
+  formatKey(key: unknown): string {
+    const str = String(key ?? '');
+
+    return str.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase());
+  }
+
+  isLink(value: unknown): boolean {
+    return (
+      typeof value === 'string' &&
+      (value.startsWith('http') ||
+        value.endsWith('.pdf') ||
+        value.endsWith('.xlsx'))
+    );
+  }
+  downloadPDF() {
+    console.log('PDF Download Clicked');
+    // your logic here
+  }
+
+  downloadExcel() {
+    console.log('Excel Download Clicked');
+    // your logic here
+  }
+
+  printDetails() {
+    window.print(); // or custom logic
+  }
+  @Output() action = new EventEmitter<'pdf' | 'xlsx' | 'print'>();
+  showMoreMenu = false;
+  toggleMoreMenu() {
+    this.showMoreMenu = !this.showMoreMenu;
+  }
+  onAction(type: 'pdf' | 'xlsx' | 'print') {
+    this.action.emit(type);
+    this.showMoreMenu = false;
   }
 
   // selectedFilters: any = {};
@@ -169,6 +235,21 @@ routePage: any = '';
       this.generateFilters();
     }
   }
+  onEdit() {
+    this.multiedit.emit();
+  }
+
+  onDelete() {
+    this.multidelete.emit();
+  }
+
+  onPrint() {
+    this.print.emit();
+  }
+
+  onExport() {
+    this.export.emit();
+  }
   toggleDropdown(row: any) {
     this.openRowId =
       this.openRowId === row[this.idField] ? null : row[this.idField];
@@ -208,7 +289,7 @@ routePage: any = '';
 
     if (checked) {
       this.selectedFilters[field] = true;
-    const col = this.filteredColumns.find(c => c.fieldName === field);
+      const col = this.filteredColumns.find((c) => c.fieldName === field);
 
       // Initialize filter value when enabled
       if (this.filters[field] === undefined) {
@@ -345,119 +426,113 @@ routePage: any = '';
   }
 
   applyFilters() {
+    const conditions: any[] = [];
 
-  const conditions: any[] = [];
+    Object.keys(this.selectedFilters).forEach((field) => {
+      if (!this.selectedFilters[field]) return;
 
-  Object.keys(this.selectedFilters).forEach(field => {
+      const col = this.filteredColumns.find((c) => c.fieldName === field);
+      const operator = this.selectedOperators[field];
+      let value = this.filterValues[field];
 
-    if (!this.selectedFilters[field]) return;
+      if (!operator || value === null || value === '') return;
 
-    const col = this.filteredColumns.find(c => c.fieldName === field);
-    const operator = this.selectedOperators[field];
-    let value = this.filterValues[field];
+      // ✅ TYPE CONVERSION
+      if (col?.dataType === 'INTEGER') {
+        value = Number(value);
+      }
 
-    if (!operator || value === null || value === '') return;
+      if (col?.dataType === 'BOOLEAN') {
+        value = value === true || value === 'true';
+      }
 
-    // ✅ TYPE CONVERSION
-    if (col?.dataType === 'INTEGER') {
-      value = Number(value);
-    }
-
-    if (col?.dataType === 'BOOLEAN') {
-      value = value === true || value === 'true';
-    }
-
-    conditions.push({
-      field: field,
-      operator: operator,
-      value: value
+      conditions.push({
+        field: field,
+        operator: operator,
+        value: value,
+      });
     });
-  });
 
-  const payload = {
-    page: 0,
-    size: 10,
-    rootGroup: {
-      operator: 'AND',
-      conditions: conditions,
-      groups: []
+    const payload = {
+      page: 0,
+      size: 10,
+      rootGroup: {
+        operator: 'AND',
+        conditions: conditions,
+        groups: [],
+      },
+    };
+
+    console.log('FINAL PAYLOAD', payload);
+
+    // 🔥 API CALL
+    if (this.routePage == 'department') {
+      this.departmentService.filterDepartments(payload).subscribe(
+        (res: any) => {
+          // ✅ Bind rows to table
+          this.data = res.data.content;
+
+          // pagination (if needed)
+          this.totalRecords = res.data.totalElements;
+          this.currentPage = res.data.number + 1;
+          this.pageSize = res.data.size;
+
+          this.closeFilter();
+        },
+        (err) => console.error(err)
+      );
     }
-  };
+    if (this.routePage == 'location') {
+      this.locationService.filterLocation(payload).subscribe(
+        (res: any) => {
+          // ✅ Bind rows to table
+          this.data = res.data.content;
 
-  console.log('FINAL PAYLOAD', payload);
+          // pagination (if needed)
+          this.totalRecords = res.data.totalElements;
+          this.currentPage = res.data.number + 1;
+          this.pageSize = res.data.size;
 
-  // 🔥 API CALL
-  if(this.routePage == 'department'){
- this.departmentService.filterDepartments(payload).subscribe(
-  (res:any) => {
+          this.closeFilter();
+        },
+        (err) => console.error(err)
+      );
+    }
 
-    // ✅ Bind rows to table
-    this.data = res.data.content;
+    if (this.routePage == 'designation') {
+      this.designationService.filterDesignations(payload).subscribe(
+        (res: any) => {
+          // ✅ Bind rows to table
+          this.data = res.data.content;
 
-    // pagination (if needed)
-    this.totalRecords = res.data.totalElements;
-    this.currentPage = res.data.number + 1;
-    this.pageSize = res.data.size;
+          // pagination (if needed)
+          this.totalRecords = res.data.totalElements;
+          this.currentPage = res.data.number + 1;
+          this.pageSize = res.data.size;
 
-    this.closeFilter();
-  },
-  err => console.error(err)
-);
+          this.closeFilter();
+        },
+        (err) => console.error(err)
+      );
+    }
+
+    if (this.routePage == 'employee') {
+      this.employeeService.filterEmployees(payload).subscribe(
+        (res: any) => {
+          // ✅ Bind rows to table
+          this.data = res.data.content;
+
+          // pagination (if needed)
+          this.totalRecords = res.data.totalElements;
+          this.currentPage = res.data.number + 1;
+          this.pageSize = res.data.size;
+
+          this.closeFilter();
+        },
+        (err) => console.error(err)
+      );
+    }
   }
-  if(this.routePage == 'location'){
-     this.locationService.filterLocation(payload).subscribe(
-  (res:any) => {
-
-    // ✅ Bind rows to table
-    this.data = res.data.content;
-
-    // pagination (if needed)
-    this.totalRecords = res.data.totalElements;
-    this.currentPage = res.data.number + 1;
-    this.pageSize = res.data.size;
-
-    this.closeFilter();
-  },
-  err => console.error(err)
-);
-  }
-
-  if(this.routePage == 'designation'){
-     this.designationService.filterDesignations(payload).subscribe(
-  (res:any) => {
-
-    // ✅ Bind rows to table
-    this.data = res.data.content;
-
-    // pagination (if needed)
-    this.totalRecords = res.data.totalElements;
-    this.currentPage = res.data.number + 1;
-    this.pageSize = res.data.size;
-
-    this.closeFilter();
-  },
-  err => console.error(err)
-);
-  }
-
-  if(this.routePage == 'employee'){
-     this.employeeService.filterEmployees(payload).subscribe(
-  (res:any) => {
-
-    // ✅ Bind rows to table
-    this.data = res.data.content;
-
-    // pagination (if needed)
-    this.totalRecords = res.data.totalElements;
-    this.currentPage = res.data.number + 1;
-    this.pageSize = res.data.size;
-
-    this.closeFilter();
-  },
-  err => console.error(err)
-);
-  }
-}
 
   resetFilters() {
     this.filters = {};
@@ -530,24 +605,25 @@ routePage: any = '';
     this.tempColumns = JSON.parse(JSON.stringify(this.columns)); // deep clone
     this.showColumnPanel = !this.showColumnPanel;
   }
-  constructor(private route: ActivatedRoute, private router: Router,
-      private employeeService:EmployeeService,
-      private locationService:LocationService,
-    private designationService:DesignationService,
-    private departmentService:DepartmentService
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private employeeService: EmployeeService,
+    private locationService: LocationService,
+    private designationService: DesignationService,
+    private departmentService: DepartmentService
   ) {
-     const url = this.router.url;
+    const url = this.router.url;
 
-     if (url.includes('location-list')) {
-    this.routePage = 'location';
-  } else if (url.includes('designation-list')) {
-    this.routePage = 'designation';
-  } else if (url.includes('department-list')) {
-    this.routePage = 'department';
-  }
-  else if (url.includes('employee-list')) {
-    this.routePage = 'employee';
-  }
+    if (url.includes('location-list')) {
+      this.routePage = 'location';
+    } else if (url.includes('designation-list')) {
+      this.routePage = 'designation';
+    } else if (url.includes('department-list')) {
+      this.routePage = 'department';
+    } else if (url.includes('employee-list')) {
+      this.routePage = 'employee';
+    }
     console.log('Current route:', this.routePage);
   }
 
@@ -555,8 +631,12 @@ routePage: any = '';
 
   editRecord(row: any) {
     // /dashboard/elements/edit', rowId
-      // this.router.navigate([`/hrms/employee/edit/${row.newJoinId}`]);
-      // console.log("Editing record:", row.emplo);
+    // this.router.navigate([`/hrms/employee/edit/${row.newJoinId}`]);
+    // console.log("Editing record:", row.emplo);
     this.edit.emit(`${row.id}`);
-      }
+  }
+
+  deleteRecord(row: any) {
+    this.delete.emit(`${row.id}`);
+  }
 }

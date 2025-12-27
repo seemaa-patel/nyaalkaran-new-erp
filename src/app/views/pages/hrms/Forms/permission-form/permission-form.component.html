@@ -1,0 +1,150 @@
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+
+            <form [formGroup]="permissionForm" (ngSubmit)="onSubmit()" novalidate>
+                <div class="row">
+
+                    <!-- Permission Type -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Permission <span class="mandatory">*</span></label>
+                            <select class="form-control" formControlName="permission">
+                                <option value="">Select Permission</option>
+                                <option value="Permission">Permission</option>
+                            </select>
+
+                            <div class="error" *ngIf="permissionForm.get('permission')?.invalid &&
+                (permissionForm.get('permission')?.touched || submitted)">
+                                Permission is required
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Date <span class="mandatory">*</span></label>
+                            <input type="date" class="form-control" formControlName="date"
+                                (change)="onDateSelected()" />
+
+                            <div class="error" *ngIf="permissionForm.get('date')?.invalid &&
+                (permissionForm.get('date')?.touched || submitted)">
+                                Date is required
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Permission -->
+
+
+                    <!-- From Time -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>From Time <span class="mandatory">*</span></label>
+                            <input type="time" class="form-control" formControlName="fromTime"
+                                (change)="updateToTime()" />
+
+                            <small *ngIf="permissionForm.get('fromTime')?.value">
+                                {{ formatTo12Hour(permissionForm.get('fromTime')?.value) }}
+                            </small>
+
+                            <div class="error" *ngIf="permissionForm.get('fromTime')?.invalid &&
+                (permissionForm.get('fromTime')?.touched || submitted)">
+                                From Time is required
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row justify-content-center">
+                    <div class="col-md-4 mb-4" *ngIf="showAvailablePermission">
+                        <div class="alert alert-success mt-4 text-center">
+                            Available Permission:
+                            <strong>{{ availablePermission }}</strong> hour(s)
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <!-- To Time -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>To Time <span class="mandatory">*</span></label>
+                            <input type="time" class="form-control" formControlName="toTime" />
+
+                            <small *ngIf="permissionForm.get('toTime')?.value">
+                                {{ formatTo12Hour(permissionForm.get('toTime')?.value) }}
+                            </small>
+
+                            <div class="error" *ngIf="permissionForm.get('toTime')?.invalid &&
+                (permissionForm.get('toTime')?.touched || submitted)">
+                                To Time is required
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reason -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Reason</label>
+                            <input type="text" class="form-control" placeholder="Enter reason"
+                                formControlName="reason" />
+                        </div>
+                    </div>
+
+                    <!-- Attachment -->
+                    <div class="col-md-4 mb-4">
+                        <div class="form-inline-control">
+                            <label>Attach Document</label>
+                            <!-- <input type="file" class="form-control"
+                (change)="onFileSelected($event)"
+                accept=".pdf,.doc,.docx,.xml" /> -->
+
+                            <small class="text-muted">
+                                PDF, DOC, DOCX, XML (Max 5MB)
+                            </small>
+
+                            <!-- <div *ngIf="attachmentFile" class="mt-2">
+                <strong>File:</strong>
+                <a *ngIf="existingAttachmentUrl"
+                  [href]="existingAttachmentUrl"
+                  target="_blank">
+                  {{ attachmentFile }}
+                </a>
+                <span *ngIf="!existingAttachmentUrl">
+                  {{ attachmentFile }}
+                </span>
+              </div> -->
+                        </div>
+                    </div>
+                </div>
+                <!-- </div> -->
+
+                <!-- Buttons -->
+                <div class="container">
+                    <div class="row justify-content-center mt-4">
+
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                {{ isEditMode ? 'Update' : 'Submit' }}
+                            </button>
+                        </div>
+
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-danger btn-block" (click)="cancle()">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

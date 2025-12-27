@@ -28,12 +28,12 @@ export class EmployeeService {
     return this.http.post<any>(url, formData);
   }
 
-    onInsertAddress(formData: FormData): Observable<any> {
+  onInsertAddress(formData: FormData): Observable<any> {
     const url = `${environment.apiUrl}/api/v1/employees`;
     return this.http.post<any>(url, formData);
   }
 
-    onInsertAddressLatest(
+  onInsertAddressLatest(
     new_join_id: any,
     updatedData: FormData
   ): Observable<any> {
@@ -312,20 +312,20 @@ export class EmployeeService {
     const url = `${environment.httpapiUrl}/api/v1/master/department/search-metadata`;
     return this.http.get<any>(url);
   }
-    getFilterColumnsForLocation(): Observable<any> {
+  getFilterColumnsForLocation(): Observable<any> {
     const url = `${environment.httpapiUrl}/api/v1/master/location/search-metadata`;
     return this.http.get<any>(url);
   }
-      getFilterColumnsForDesignation(): Observable<any> {
+  getFilterColumnsForDesignation(): Observable<any> {
     const url = `${environment.httpapiUrl}/api/v1/master/designation/search-metadata`;
     return this.http.get<any>(url);
   }
-        getFilterColumnsForEmployee(): Observable<any> {
+  getFilterColumnsForEmployee(): Observable<any> {
     const url = `${environment.httpapiUrl}/api/v1/employees/search-metadata`;
     return this.http.get<any>(url);
   }
 
-      filterEmployees(payload: any): Observable<any[]> {
+  filterEmployees(payload: any): Observable<any[]> {
     const url = `${environment.httpapiUrl}/api/v1/employees/filter`;
     return this.http.post<any[]>(url, payload);
   }
@@ -335,7 +335,7 @@ export class EmployeeService {
   //   return this.http.get<any>(url);
   // }
 
-    getEmployeeslistdataByStatus(page: number, pageSize: number) {
+  getEmployeeslistdataByStatus(page: number, pageSize: number) {
     const url = `${environment.httpapiUrl}/api/v1/employees`;
     const params = new HttpParams()
       .set('page', page.toString())
@@ -346,34 +346,35 @@ export class EmployeeService {
     });
   }
 
-  
-onInsertBankDetails(id: any, formData: FormData): Observable<any> {
-  const url = `${environment.httpapiUrl}/api/v1/employees/${id}/bank-details`;
-  return this.http.put<any>(url, formData);
-}
+  onInsertBankDetails(id: any, formData: FormData): Observable<any> {
+    const url = `${environment.httpapiUrl}/api/v1/employees/${id}/bank-details`;
+    return this.http.put<any>(url, formData);
+  }
 
-onInsertEducationDetails(id: any, formData: FormData): Observable<any> {
-  const url = `${environment.httpapiUrl}/api/v1/employees/${id}/educations`;
-  return this.http.put<any>(url, formData);
-}
-onInsertSignatureDocuments(id: any, formData: FormData): Observable<any> {
-  const url = `${environment.httpapiUrl}/api/v1/employees/${id}/declaration`;
-  return this.http.put<any>(url, formData);
-}
-onInsertPreviousOrganizationDetails(id: any, formData: FormData): Observable<any> {
-  const url = `${environment.httpapiUrl}/api/v1/employees/${id}/previous-organization`;
-  return this.http.put<any>(url, formData); 
-}
-onInsertPersonalDocuments(id: any, formData: FormData): Observable<any> {
-  const url = `${environment.httpapiUrl}/api/v1/employees/${id}/documents`;
-  return this.http.put<any>(url, formData);
-}
-getNewJoinerEmployeeId()
-: Observable<any> {
+  onInsertEducationDetails(id: any, formData: FormData): Observable<any> {
+    const url = `${environment.httpapiUrl}/api/v1/employees/${id}/educations`;
+    return this.http.put<any>(url, formData);
+  }
+  onInsertSignatureDocuments(id: any, formData: FormData): Observable<any> {
+    const url = `${environment.httpapiUrl}/api/v1/employees/${id}/declaration`;
+    return this.http.put<any>(url, formData);
+  }
+  onInsertPreviousOrganizationDetails(
+    id: any,
+    formData: FormData
+  ): Observable<any> {
+    const url = `${environment.httpapiUrl}/api/v1/employees/${id}/previous-organization`;
+    return this.http.put<any>(url, formData);
+  }
+  onInsertPersonalDocuments(id: any, formData: FormData): Observable<any> {
+    const url = `${environment.httpapiUrl}/api/v1/employees/${id}/documents`;
+    return this.http.put<any>(url, formData);
+  }
+  getNewJoinerEmployeeId(): Observable<any> {
     const url = `${environment.httpapiUrl}/api/v1/employees/nextId`;
     return this.http.get<any>(url);
   }
-    updateNomineeData(empNomineeId: any, updatedData: FormData): Observable<any> {
+  updateNomineeData(empNomineeId: any, updatedData: FormData): Observable<any> {
     const url = `${environment.httpapiUrl}/api/v1/additionalDetails/NominationForm/${empNomineeId}`;
 
     // Ensure Content-Type is set to application/json

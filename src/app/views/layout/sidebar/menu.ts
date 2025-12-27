@@ -11,16 +11,15 @@ export const MENU: MenuItem[] = [
     isTitle: false,
     link: '/dashboard',
   },
-  
 
-// CRM Module
-    {
+  // CRM Module
+  {
     label: 'CRM',
     isTitle: true,
     appName: 'CRM',
-      icon: 'fa fa-handshake text-info'
+    icon: 'fa fa-handshake text-info',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     icon: 'home',
@@ -31,10 +30,10 @@ export const MENU: MenuItem[] = [
     icon: 'user',
     appName: 'CRM',
     subItems: [
-     {
-  label: 'Booking List',
-  link: '/crm/booking-list',
-},
+      {
+        label: 'Booking List',
+        link: '/crm/booking-list',
+      },
     ],
   },
   {
@@ -43,51 +42,44 @@ export const MENU: MenuItem[] = [
     appName: 'CRM',
     subItems: [
       {
-  label: 'Branch Address Master',
-  link: '/crm/branchaddresslist',
-},
-{
-  label: 'Cargo Status Master',
-  link: '/crm/crmcargostatuslist',
-},
-{
-  label: 'Currency Type Master',
-  link: '/crm/currencytypelist',
-},
-{
-  label: 'Customer Details Master',
-  link: '/crm/customerdetailslist',
-},
-{
-  label: 'Payment Terms Master',
-  link: '/crm/paymenttermslist',
-},
-{
-  label: 'Supplier Address Master',
-  link: '/crm/supplieraddresslist',
-},
-{
-  label: 'Terms Of Delivery Master',
-  link: '/crm/termsofdeliverylist',
-},
+        label: 'Branch Address Master',
+        link: '/crm/branchaddresslist',
+      },
+      {
+        label: 'Cargo Status Master',
+        link: '/crm/crmcargostatuslist',
+      },
+      {
+        label: 'Currency Type Master',
+        link: '/crm/currencytypelist',
+      },
+      {
+        label: 'Customer Details Master',
+        link: '/crm/customerdetailslist',
+      },
+      {
+        label: 'Payment Terms Master',
+        link: '/crm/paymenttermslist',
+      },
+      {
+        label: 'Supplier Address Master',
+        link: '/crm/supplieraddresslist',
+      },
+      {
+        label: 'Terms Of Delivery Master',
+        link: '/crm/termsofdeliverylist',
+      },
     ],
   },
 
-
-
-
-
-
-
-
-// HRMS Module
+  // HRMS Module
   {
     label: 'HRMS',
     isTitle: true,
     appName: 'HRMS',
-      icon: 'fa fa-user-tie text-warning'
+    icon: 'fa fa-user-tie text-warning',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'HRMS',
@@ -105,6 +97,10 @@ export const MENU: MenuItem[] = [
       {
         label: 'Employees Attendance list',
         link: '/hrms/employee-attendance-list',
+      },
+      {
+        label: 'Permission',
+        link: '/hrms/permission-list',
       },
     ],
   },
@@ -128,14 +124,11 @@ export const MENU: MenuItem[] = [
     ],
   },
 
-
-
-
-// Leave Management
+  // Leave Management
   {
     label: 'Leave Management',
     isTitle: true,
-      icon: 'fa fa-calendar-alt text-success'
+    icon: 'fa fa-calendar-alt text-success',
   },
   {
     label: 'Leave List',
@@ -143,18 +136,14 @@ export const MENU: MenuItem[] = [
     icon: 'calendar',
   },
 
-
-
-
-
-// production
-    {
+  // production
+  {
     label: 'PRODUCTION',
     isTitle: true,
     appName: 'PRODUCTION',
-      icon: 'fa fa-industry text-info'
+    icon: 'fa fa-industry text-info',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'PRODUCTION',
@@ -208,7 +197,7 @@ export const MENU: MenuItem[] = [
       {
         label: 'Stock Return Report',
         link: '/production/stockreturnlist',
-      }
+      },
     ],
   },
   {
@@ -216,108 +205,102 @@ export const MENU: MenuItem[] = [
     icon: 'book',
     appName: 'PRODUCTION',
     subItems: [
-     {
-  label: 'Auto Bagging Master',
-  link: '/production/auto-bagging-list',
-},
-{
-  label: 'Bag Size Master',
-  link: '/production/bag-size-list',
-},
-{
-  label: 'Bag Type Master',
-  link: '/production/bag-type-list',
-},
-{
-  label: 'Conveyor Input Master',
-  link: '/production/conveyor-input-list',
-},
-{
-  label: 'Conveyor Output Master',
-  link: '/production/conveyor-output-list',
-},
-{
-  label: 'Feeder Master',
-  link: '/production/feeder-list',
-},
-{
-  label: 'Labour Master',
-  link: '/production/labour-list',
-},
-{
-  label: 'Lines Master',
-  link: '/production/lines-list',
-},
-{
-  label: 'Machine Master',
-  link: '/production/machine-list',
-},
-{
-  label: 'Machinery Master',
-  link: '/production/machinery-list',
-},
-{
-  label: 'Mill Master',
-  link: '/production/mill-list',
-},
-{
-  label: 'Pallet Option Master',
-  link: '/production/pallet-option-list',
-},
-{
-  label: 'Printing Matter Master',
-  link: '/production/printing-matter-list',
-},
-{
-  label: 'Product Master',
-  link: '/production/product-list',
-},
-{
-  label: 'Product Foam Master',
-  link: '/production/product-foam-list',
-},
-{
-  label: 'Shift Master',
-  link: '/production/shift-list',
-},
-{
-  label: 'SKU Master',
-  link: '/production/sku-list',
-},
-{
-  label: 'Supervisor Master',
-  link: '/production/supervisor-list',
-},
-{
-  label: 'Sylo Master',
-  link: '/production/sylo-list',
-},
-{
-  label: 'Utility Master',
-  link: '/production/utility-list',
-},
-{
-  label: 'Packing Type',
-  link: '/production/packing-type-list',
-}
+      {
+        label: 'Auto Bagging Master',
+        link: '/production/auto-bagging-list',
+      },
+      {
+        label: 'Bag Size Master',
+        link: '/production/bag-size-list',
+      },
+      {
+        label: 'Bag Type Master',
+        link: '/production/bag-type-list',
+      },
+      {
+        label: 'Conveyor Input Master',
+        link: '/production/conveyor-input-list',
+      },
+      {
+        label: 'Conveyor Output Master',
+        link: '/production/conveyor-output-list',
+      },
+      {
+        label: 'Feeder Master',
+        link: '/production/feeder-list',
+      },
+      {
+        label: 'Labour Master',
+        link: '/production/labour-list',
+      },
+      {
+        label: 'Lines Master',
+        link: '/production/lines-list',
+      },
+      {
+        label: 'Machine Master',
+        link: '/production/machine-list',
+      },
+      {
+        label: 'Machinery Master',
+        link: '/production/machinery-list',
+      },
+      {
+        label: 'Mill Master',
+        link: '/production/mill-list',
+      },
+      {
+        label: 'Pallet Option Master',
+        link: '/production/pallet-option-list',
+      },
+      {
+        label: 'Printing Matter Master',
+        link: '/production/printing-matter-list',
+      },
+      {
+        label: 'Product Master',
+        link: '/production/product-list',
+      },
+      {
+        label: 'Product Foam Master',
+        link: '/production/product-foam-list',
+      },
+      {
+        label: 'Shift Master',
+        link: '/production/shift-list',
+      },
+      {
+        label: 'SKU Master',
+        link: '/production/sku-list',
+      },
+      {
+        label: 'Supervisor Master',
+        link: '/production/supervisor-list',
+      },
+      {
+        label: 'Sylo Master',
+        link: '/production/sylo-list',
+      },
+      {
+        label: 'Utility Master',
+        link: '/production/utility-list',
+      },
+      {
+        label: 'Packing Type',
+        link: '/production/packing-type-list',
+      },
     ],
   },
 
-
-
-
-
-
-// QC Module
-
+  // QC Module
 
   {
     label: 'QC',
     isTitle: true,
     appName: 'QC',
-      icon: 'fa fa-check-circle text-warning'
+    icon: 'fa fa-check-circle text-warning',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'QC',
@@ -329,29 +312,29 @@ export const MENU: MenuItem[] = [
     appName: 'QC',
     subItems: [
       {
-  label: 'Customer Order Report',
-  link: '/production/customer-order-report',
-},
-{
-  label: 'Daily Production Test',
-  link: '/production/daily-production-test',
-},
-{
-  label: 'Material Order',
-  link: '/production/material-order',
-},
-{
-  label: 'Material Order Test',
-  link: '/production/material-order-test',
-},
-{
-  label: 'Test Result',
-  link: '/production/test-result',
-},
-{
-  label: 'Grade Standard Report',
-  link: '/production/grade-standard-report',
-}
+        label: 'Customer Order Report',
+        link: '/production/customer-order-report',
+      },
+      {
+        label: 'Daily Production Test',
+        link: '/production/daily-production-test',
+      },
+      {
+        label: 'Material Order',
+        link: '/production/material-order',
+      },
+      {
+        label: 'Material Order Test',
+        link: '/production/material-order-test',
+      },
+      {
+        label: 'Test Result',
+        link: '/production/test-result',
+      },
+      {
+        label: 'Grade Standard Report',
+        link: '/production/grade-standard-report',
+      },
     ],
   },
   {
@@ -360,89 +343,81 @@ export const MENU: MenuItem[] = [
     appName: 'QC',
     subItems: [
       {
-  label: 'Heap Detail Master',
-  link: '/production/heap-detail-list',
-},
-{
-  label: 'Grade Master',
-  link: '/production/grade-list',
-},
-{
-  label: 'Material Type Master',
-  link: '/production/material-type-list',
-},
-{
-  label: 'Method Master',
-  link: '/production/method-list',
-},
-{
-  label: 'Mixture Master',
-  link: '/production/mixture-list',
-},
-{
-  label: 'Parameter Master',
-  link: '/production/parameter-list',
-},
-{
-  label: 'Product Line Master',
-  link: '/production/product-line-list',
-},
-{
-  label: 'Product Name Master',
-  link: '/production/product-name-list',
-},
-{
-  label: 'Sequence Code Master',
-  link: '/production/sequence-code-list',
-},
-{
-  label: 'Sequence No Master',
-  link: '/production/sequence-no-list',
-},
-{
-  label: 'Shift Master',
-  link: '/production/shift-list',
-},
-{
-  label: 'Value Master',
-  link: '/production/value-list',
-},
-{
-  label: 'Standard Result Master',
-  link: '/production/standard-result-list',
-},
-{
-  label: 'Test By Master',
-  link: '/production/test-by-list',
-},
-{
-  label: 'Treated With Master',
-  link: '/production/treated-with-list',
-},
-{
-  label: 'Unit Master',
-  link: '/production/unit-list',
-}
+        label: 'Heap Detail Master',
+        link: '/production/heap-detail-list',
+      },
+      {
+        label: 'Grade Master',
+        link: '/production/grade-list',
+      },
+      {
+        label: 'Material Type Master',
+        link: '/production/material-type-list',
+      },
+      {
+        label: 'Method Master',
+        link: '/production/method-list',
+      },
+      {
+        label: 'Mixture Master',
+        link: '/production/mixture-list',
+      },
+      {
+        label: 'Parameter Master',
+        link: '/production/parameter-list',
+      },
+      {
+        label: 'Product Line Master',
+        link: '/production/product-line-list',
+      },
+      {
+        label: 'Product Name Master',
+        link: '/production/product-name-list',
+      },
+      {
+        label: 'Sequence Code Master',
+        link: '/production/sequence-code-list',
+      },
+      {
+        label: 'Sequence No Master',
+        link: '/production/sequence-no-list',
+      },
+      {
+        label: 'Shift Master',
+        link: '/production/shift-list',
+      },
+      {
+        label: 'Value Master',
+        link: '/production/value-list',
+      },
+      {
+        label: 'Standard Result Master',
+        link: '/production/standard-result-list',
+      },
+      {
+        label: 'Test By Master',
+        link: '/production/test-by-list',
+      },
+      {
+        label: 'Treated With Master',
+        link: '/production/treated-with-list',
+      },
+      {
+        label: 'Unit Master',
+        link: '/production/unit-list',
+      },
     ],
   },
 
-
-
-
-
-
-
   // MINES
 
-  
   {
     label: 'MINES',
     isTitle: true,
     appName: 'MINES',
-          icon: 'fa fa-mountain text-success'
-
+    icon: 'fa fa-mountain text-success',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'MINES',
@@ -453,42 +428,42 @@ export const MENU: MenuItem[] = [
     icon: 'user',
     appName: 'MINES',
     subItems: [
-     {
-  label: 'Activation Report',
-  link: '/production/activation-report',
-},
-{
-  label: 'Break Mining Report',
-  link: '/production/break-mining-report',
-},
-{
-  label: 'Customer Order Report',
-  link: '/production/customer-order-report',
-},
-{
-  label: 'Material Order Report',
-  link: '/production/material-order-report',
-},
-{
-  label: 'Mining Report',
-  link: '/production/mining-report',
-},
-{
-  label: 'Processing Report',
-  link: '/production/processing-report',
-},
-{
-  label: 'Sampling Report',
-  link: '/production/sampling-report',
-},
-{
-  label: 'Shifting Report',
-  link: '/production/shifting-report',
-},
-{
-  label: 'Stock Master Report',
-  link: '/production/stock-master-report',
-}
+      {
+        label: 'Activation Report',
+        link: '/production/activation-report',
+      },
+      {
+        label: 'Break Mining Report',
+        link: '/production/break-mining-report',
+      },
+      {
+        label: 'Customer Order Report',
+        link: '/production/customer-order-report',
+      },
+      {
+        label: 'Material Order Report',
+        link: '/production/material-order-report',
+      },
+      {
+        label: 'Mining Report',
+        link: '/production/mining-report',
+      },
+      {
+        label: 'Processing Report',
+        link: '/production/processing-report',
+      },
+      {
+        label: 'Sampling Report',
+        link: '/production/sampling-report',
+      },
+      {
+        label: 'Shifting Report',
+        link: '/production/shifting-report',
+      },
+      {
+        label: 'Stock Master Report',
+        link: '/production/stock-master-report',
+      },
     ],
   },
   {
@@ -497,146 +472,141 @@ export const MENU: MenuItem[] = [
     appName: 'MINES',
     subItems: [
       {
-  label: 'Chemical Master',
-  link: '/production/chemical-list',
-},
-{
-  label: 'Equipment Master',
-  link: '/production/equipment-list',
-},
-{
-  label: 'Heap No Master',
-  link: '/production/heap-no-list',
-},
-{
-  label: 'Labour Emp Form Master',
-  link: '/production/labour-emp-form-list',
-},
-{
-  label: 'Loaded By Master',
-  link: '/production/loaded-by-list',
-},
-{
-  label: 'Loader Operator Master',
-  link: '/production/loader-operator-list',
-},
-{
-  label: 'Machinery Master',
-  link: '/production/machinery-list',
-},
-{
-  label: 'Mines Line Master',
-  link: '/production/mines-line-list',
-},
-{
-  label: 'Mines Location Master',
-  link: '/production/mines-location-list',
-},
-{
-  label: 'Mines Master',
-  link: '/production/mines-list',
-},
-{
-  label: 'Material Of Master',
-  link: '/production/material-of-list',
-},
-{
-  label: 'Materials Master',
-  link: '/production/materials-list',
-},
-{
-  label: 'Material Third Party Name ',
-  link: '/production/material-third-party-name-list',
-},
-{
-  label: 'Material Store Type Master',
-  link: '/production/material-store-type-list',
-},
-{
-  label: 'Mixture Master',
-  link: '/production/mixture-list',
-},
-{
-  label: 'Parameter Master',
-  link: '/production/parameter-list',
-},
-{
-  label: 'Pass Type Master',
-  link: '/production/pass-type-list',
-},
-{
-  label: 'Plot No Master',
-  link: '/production/plot-no-list',
-},
-{
-  label: 'QC Code Master',
-  link: '/production/qc-code-list',
-},
-{
-  label: 'Quarry Lease No Master',
-  link: '/production/quarry-lease-no-list',
-},
-{
-  label: 'Raw Material Type Master',
-  link: '/production/raw-material-type-list',
-},
-{
-  label: 'Raw Type Master',
-  link: '/production/raw-type-list',
-},
-{
-  label: 'Standard Master',
-  link: '/production/standard-list',
-},
-{
-  label: 'Transporter Master',
-  link: '/production/transporter-list',
-},
-{
-  label: 'Third Party Tipper Master',
-  link: '/production/third-party-tipper-list',
-},
-{
-  label: 'Third Party Vehicle Master',
-  link: '/production/third-party-vehicle-list',
-},
-{
-  label: 'Treated Material Type Master',
-  link: '/production/treated-material-type-list',
-},
-{
-  label: 'Treated With Master',
-  link: '/production/treated-with-list',
-},
-{
-  label: 'Type Of Material Master',
-  link: '/production/type-of-material-list',
-},
-{
-  label: 'Third Party Heap No Master',
-  link: '/production/third-party-heap-no-list',
-},
-{
-  label: 'Third Party Heap Location',
-  link: '/production/third-party-heap-location-list',
-}
+        label: 'Chemical Master',
+        link: '/production/chemical-list',
+      },
+      {
+        label: 'Equipment Master',
+        link: '/production/equipment-list',
+      },
+      {
+        label: 'Heap No Master',
+        link: '/production/heap-no-list',
+      },
+      {
+        label: 'Labour Emp Form Master',
+        link: '/production/labour-emp-form-list',
+      },
+      {
+        label: 'Loaded By Master',
+        link: '/production/loaded-by-list',
+      },
+      {
+        label: 'Loader Operator Master',
+        link: '/production/loader-operator-list',
+      },
+      {
+        label: 'Machinery Master',
+        link: '/production/machinery-list',
+      },
+      {
+        label: 'Mines Line Master',
+        link: '/production/mines-line-list',
+      },
+      {
+        label: 'Mines Location Master',
+        link: '/production/mines-location-list',
+      },
+      {
+        label: 'Mines Master',
+        link: '/production/mines-list',
+      },
+      {
+        label: 'Material Of Master',
+        link: '/production/material-of-list',
+      },
+      {
+        label: 'Materials Master',
+        link: '/production/materials-list',
+      },
+      {
+        label: 'Material Third Party Name ',
+        link: '/production/material-third-party-name-list',
+      },
+      {
+        label: 'Material Store Type Master',
+        link: '/production/material-store-type-list',
+      },
+      {
+        label: 'Mixture Master',
+        link: '/production/mixture-list',
+      },
+      {
+        label: 'Parameter Master',
+        link: '/production/parameter-list',
+      },
+      {
+        label: 'Pass Type Master',
+        link: '/production/pass-type-list',
+      },
+      {
+        label: 'Plot No Master',
+        link: '/production/plot-no-list',
+      },
+      {
+        label: 'QC Code Master',
+        link: '/production/qc-code-list',
+      },
+      {
+        label: 'Quarry Lease No Master',
+        link: '/production/quarry-lease-no-list',
+      },
+      {
+        label: 'Raw Material Type Master',
+        link: '/production/raw-material-type-list',
+      },
+      {
+        label: 'Raw Type Master',
+        link: '/production/raw-type-list',
+      },
+      {
+        label: 'Standard Master',
+        link: '/production/standard-list',
+      },
+      {
+        label: 'Transporter Master',
+        link: '/production/transporter-list',
+      },
+      {
+        label: 'Third Party Tipper Master',
+        link: '/production/third-party-tipper-list',
+      },
+      {
+        label: 'Third Party Vehicle Master',
+        link: '/production/third-party-vehicle-list',
+      },
+      {
+        label: 'Treated Material Type Master',
+        link: '/production/treated-material-type-list',
+      },
+      {
+        label: 'Treated With Master',
+        link: '/production/treated-with-list',
+      },
+      {
+        label: 'Type Of Material Master',
+        link: '/production/type-of-material-list',
+      },
+      {
+        label: 'Third Party Heap No Master',
+        link: '/production/third-party-heap-no-list',
+      },
+      {
+        label: 'Third Party Heap Location',
+        link: '/production/third-party-heap-location-list',
+      },
     ],
   },
 
-
-
-
-
-// Compliance Module
-
+  // Compliance Module
 
   {
     label: 'COMPLIANCE',
     isTitle: true,
     appName: 'COMPLIANCE',
-          icon: 'fa fa-balance-scale text-info'
+    icon: 'fa fa-balance-scale text-info',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'COMPLIANCE',
@@ -673,10 +643,10 @@ export const MENU: MenuItem[] = [
       {
         label: 'Internal Sub Item Name',
         link: '/compliance/internal-sub-item-name-list',
-      }
+      },
     ],
   },
-{
+  {
     label: 'Internal Compliance',
     icon: 'user',
     appName: 'COMPLIANCE',
@@ -688,10 +658,10 @@ export const MENU: MenuItem[] = [
       {
         label: 'Peding Internal Compliance',
         link: '/compliance/pending-internal-compliance',
-      }
+      },
     ],
   },
-{
+  {
     label: 'Statutory Field Master',
     icon: 'user',
     appName: 'COMPLIANCE',
@@ -711,10 +681,10 @@ export const MENU: MenuItem[] = [
       {
         label: 'Statutory Sub Item Name',
         link: '/compliance/statutory-sub-item-name-list',
-      }
+      },
     ],
   },
-{
+  {
     label: 'Statutory & Legal Compliace',
     icon: 'user',
     appName: 'COMPLIANCE',
@@ -726,7 +696,7 @@ export const MENU: MenuItem[] = [
       {
         label: 'Pending Statutory & Legal',
         link: '/compliance/pending-statutory-legal',
-      }
+      },
     ],
   },
   {
@@ -745,15 +715,9 @@ export const MENU: MenuItem[] = [
       {
         label: 'Master Reminder Days',
         link: '/compliance/reminder-days-list',
-      }
+      },
     ],
   },
-
-
-
-
-
-
 
   // STORE Module
 
@@ -761,9 +725,9 @@ export const MENU: MenuItem[] = [
     label: 'STORE',
     isTitle: true,
     appName: 'STORE',
-          icon: 'fa fa-warehouse text-warning'
+    icon: 'fa fa-warehouse text-warning',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'STORE',
@@ -775,21 +739,21 @@ export const MENU: MenuItem[] = [
     appName: 'STORE',
     subItems: [
       {
-  label: 'Stock Form',
-  link: '/store/stock-form',
-},
-{
-  label: 'Store Inward',
-  link: '/store/store-inward',
-},
-{
-  label: 'Store Outward',
-  link: '/store/store-outward',
-},
-{
-  label: 'Store Return',
-  link: '/store/store-return',
-},
+        label: 'Stock Form',
+        link: '/store/stock-form',
+      },
+      {
+        label: 'Store Inward',
+        link: '/store/store-inward',
+      },
+      {
+        label: 'Store Outward',
+        link: '/store/store-outward',
+      },
+      {
+        label: 'Store Return',
+        link: '/store/store-return',
+      },
     ],
   },
   {
@@ -798,60 +762,51 @@ export const MENU: MenuItem[] = [
     appName: 'STORE',
     subItems: [
       {
-  label: 'Department Master',
-  link: '/store/department-list',
-},
-{
-  label: 'Item Code',
-  link: '/store/item-code-list',
-},
-{
-  label: 'Item Make',
-  link: '/store/item-make-list',
-},
-{
-  label: 'Item Name',
-  link: '/store/item-name-list',
-},
-{
-  label: 'Item Section',
-  link: '/store/item-section-list',
-},
-{
-  label: 'Item Size',
-  link: '/store/item-size-list',
-},
-{
-  label: 'Item Type',
-  link: '/store/item-type-list',
-},
-{
-  label: 'Item Unit',
-  link: '/store/item-unit-list',
-},
-{
-  label: 'Machinery Master',
-  link: '/store/machinery-list',
-},
-{
-  label: 'Measurement Unit',
-  link: '/store/measurement-unit-list',
-},
-{
-  label: 'Vendor Name',
-  link: '/store/vendor-name-list',
-},
+        label: 'Department Master',
+        link: '/store/department-list',
+      },
+      {
+        label: 'Item Code',
+        link: '/store/item-code-list',
+      },
+      {
+        label: 'Item Make',
+        link: '/store/item-make-list',
+      },
+      {
+        label: 'Item Name',
+        link: '/store/item-name-list',
+      },
+      {
+        label: 'Item Section',
+        link: '/store/item-section-list',
+      },
+      {
+        label: 'Item Size',
+        link: '/store/item-size-list',
+      },
+      {
+        label: 'Item Type',
+        link: '/store/item-type-list',
+      },
+      {
+        label: 'Item Unit',
+        link: '/store/item-unit-list',
+      },
+      {
+        label: 'Machinery Master',
+        link: '/store/machinery-list',
+      },
+      {
+        label: 'Measurement Unit',
+        link: '/store/measurement-unit-list',
+      },
+      {
+        label: 'Vendor Name',
+        link: '/store/vendor-name-list',
+      },
     ],
   },
-
-
-
-
-
-
-
-
-
 
   // R&d Module
 
@@ -859,9 +814,9 @@ export const MENU: MenuItem[] = [
     label: 'R&D',
     isTitle: true,
     appName: 'RND',
-          icon: 'fa fa-flask text-success'
+    icon: 'fa fa-flask text-success',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'RND',
@@ -872,22 +827,22 @@ export const MENU: MenuItem[] = [
     icon: 'user',
     appName: 'RND',
     subItems: [
-     {
-  label: 'Benite R&D Report',
-  link: '/rnd/benite-rd-report',
-},
-{
-  label: 'R&D Report',
-  link: '/rnd/rd-report',
-},
-{
-  label: 'Retest Report',
-  link: '/rnd/retest-report',
-},
-{
-  label: 'Sampling Report',
-  link: '/rnd/sampling-report',
-},
+      {
+        label: 'Benite R&D Report',
+        link: '/rnd/benite-rd-report',
+      },
+      {
+        label: 'R&D Report',
+        link: '/rnd/rd-report',
+      },
+      {
+        label: 'Retest Report',
+        link: '/rnd/retest-report',
+      },
+      {
+        label: 'Sampling Report',
+        link: '/rnd/sampling-report',
+      },
     ],
   },
   {
@@ -896,53 +851,49 @@ export const MENU: MenuItem[] = [
     appName: 'RND',
     subItems: [
       {
-  label: 'Chemical',
-  link: '/rnd/chemical-list',
-},
-{
-  label: 'Mine',
-  link: '/rnd/mine-list',
-},
-{
-  label: 'Mixture',
-  link: '/rnd/mixture-list',
-},
-{
-  label: 'Parameter',
-  link: '/rnd/parameter-list',
-},
-{
-  label: 'Plot Number',
-  link: '/rnd/plot-number-list',
-},
-{
-  label: 'Standard',
-  link: '/rnd/standard-list',
-},
-{
-  label: 'Treated With',
-  link: '/rnd/treated-with-list',
-},
-{
-  label: 'Unit',
-  link: '/rnd/unit-list',
-},
+        label: 'Chemical',
+        link: '/rnd/chemical-list',
+      },
+      {
+        label: 'Mine',
+        link: '/rnd/mine-list',
+      },
+      {
+        label: 'Mixture',
+        link: '/rnd/mixture-list',
+      },
+      {
+        label: 'Parameter',
+        link: '/rnd/parameter-list',
+      },
+      {
+        label: 'Plot Number',
+        link: '/rnd/plot-number-list',
+      },
+      {
+        label: 'Standard',
+        link: '/rnd/standard-list',
+      },
+      {
+        label: 'Treated With',
+        link: '/rnd/treated-with-list',
+      },
+      {
+        label: 'Unit',
+        link: '/rnd/unit-list',
+      },
     ],
   },
 
-
-
-
-// Loginstic Module
-
+  // Loginstic Module
 
   {
     label: 'LOGISTIC',
     isTitle: true,
     appName: 'LOGISTIC',
-          icon: 'fa fa-truck text-info'
+    icon: 'fa fa-truck text-info',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'LOGISTIC',
@@ -954,13 +905,13 @@ export const MENU: MenuItem[] = [
     appName: 'LOGISTIC',
     subItems: [
       {
-  label: 'Booking Order Report',
-  link: '/logistic/booking-order-report',
-},
-{
-  label: 'Sales Dispatch Report',
-  link: '/logistic/sales-dispatch-report',
-}
+        label: 'Booking Order Report',
+        link: '/logistic/booking-order-report',
+      },
+      {
+        label: 'Sales Dispatch Report',
+        link: '/logistic/sales-dispatch-report',
+      },
     ],
   },
   {
@@ -969,37 +920,33 @@ export const MENU: MenuItem[] = [
     appName: 'LOGISTIC',
     subItems: [
       {
-  label: 'Bag Net Weight Master',
-  link: '/logistic/bag-net-weight-list',
-},
-{
-  label: 'Bag Tare Weight Master',
-  link: '/logistic/bag-tare-weight-list',
-},
-{
-  label: 'Driver Master',
-  link: '/logistic/driver-list',
-},
-{
-  label: 'Vehicle Master',
-  link: '/logistic/vehicle-list',
-},
+        label: 'Bag Net Weight Master',
+        link: '/logistic/bag-net-weight-list',
+      },
+      {
+        label: 'Bag Tare Weight Master',
+        link: '/logistic/bag-tare-weight-list',
+      },
+      {
+        label: 'Driver Master',
+        link: '/logistic/driver-list',
+      },
+      {
+        label: 'Vehicle Master',
+        link: '/logistic/vehicle-list',
+      },
     ],
   },
 
+  // Task Module
 
-
-
-
-// Task Module
-
- {
+  {
     label: 'TASK',
     isTitle: true,
     appName: 'TASK',
-              icon: 'fa fa-tasks text-warning'
+    icon: 'fa fa-tasks text-warning',
   },
-   {
+  {
     label: 'Dashboard',
     isTitle: false,
     appName: 'TASK',
@@ -1010,18 +957,18 @@ export const MENU: MenuItem[] = [
     icon: 'user',
     appName: 'TASK',
     subItems: [
-     {
-  label: 'Internal Compliance Task List',
-  link: '/task/internal-compliance-task-list',
-},
-{
-  label: 'Statutory Compliance Task List',
-  link: '/task/statutory-compliance-task-list',
-},
-{
-  label: 'Individual Task List',
-  link: '/task/individual-task-list',
-},
+      {
+        label: 'Internal Compliance Task List',
+        link: '/task/internal-compliance-task-list',
+      },
+      {
+        label: 'Statutory Compliance Task List',
+        link: '/task/statutory-compliance-task-list',
+      },
+      {
+        label: 'Individual Task List',
+        link: '/task/individual-task-list',
+      },
     ],
   },
   {
@@ -1030,34 +977,31 @@ export const MENU: MenuItem[] = [
     appName: 'TASK',
     subItems: [
       {
-  label: 'Task List Master',
-  link: '/task/task-list-master',
-},
-{
-  label: 'Task Name Master',
-  link: '/task/task-name-master',
-},
-{
-  label: 'Individual Task List Master',
-  link: '/task/individual-task-list-master',
-},
-{
-  label: 'Individual Task Name Master',
-  link: '/task/individual-task-name-master',
-},
+        label: 'Task List Master',
+        link: '/task/task-list-master',
+      },
+      {
+        label: 'Task Name Master',
+        link: '/task/task-name-master',
+      },
+      {
+        label: 'Individual Task List Master',
+        link: '/task/individual-task-list-master',
+      },
+      {
+        label: 'Individual Task Name Master',
+        link: '/task/individual-task-name-master',
+      },
     ],
   },
 
-
-
-
-// IT SUPPORT Module
+  // IT SUPPORT Module
 
   {
     label: 'IT SUPPORT',
     isTitle: true,
     appName: 'IT',
-              icon: 'fa fa-headset text-success'
+    icon: 'fa fa-headset text-success',
   },
   {
     label: 'IT Support Ticket',
@@ -1066,59 +1010,18 @@ export const MENU: MenuItem[] = [
     icon: 'phone',
   },
 
-
-
-
   // Attendance Kiosk
 
   {
     label: 'ATTENDANCE',
     isTitle: true,
-              icon: 'fa fa-user-check text-info'
+    icon: 'fa fa-user-check text-info',
   },
   {
     label: 'Kiosk',
     isTitle: false,
     icon: 'calendar',
   },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   // {
   //   label: 'Components',
