@@ -1,4 +1,28 @@
 <div class="col-12">
+    <div class="card card-header-only">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <!-- LEFT SIDE: PATH -->
+            <div class="path-text">
+                {{ path | titlecase }}
+            </div>
+
+            <!-- CENTER: TITLE -->
+            <h4 class="card-title mb-0 text-center flex-grow-1">
+                Permission Form
+            </h4>
+
+            <!-- RIGHT: CLOSE BUTTON -->
+            <button type="button" class="close-btn" (click)="goBack()">
+                &times;
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="col-12">
     <div class="card">
         <div class="card-body">
 
@@ -98,27 +122,39 @@
 
                     <!-- Attachment -->
                     <div class="col-md-4 mb-4">
-                        <div class="form-inline-control">
+                        <!-- <div class="form-inline-control">
                             <label>Attach Document</label>
-                            <!-- <input type="file" class="form-control"
-                (change)="onFileSelected($event)"
-                accept=".pdf,.doc,.docx,.xml" /> -->
 
                             <small class="text-muted">
                                 PDF, DOC, DOCX, XML (Max 5MB)
                             </small>
 
-                            <!-- <div *ngIf="attachmentFile" class="mt-2">
-                <strong>File:</strong>
-                <a *ngIf="existingAttachmentUrl"
-                  [href]="existingAttachmentUrl"
-                  target="_blank">
-                  {{ attachmentFile }}
-                </a>
-                <span *ngIf="!existingAttachmentUrl">
-                  {{ attachmentFile }}
-                </span>
-              </div> -->
+                        </div> -->
+                        <div class="form-inline-control">
+                            <label class="">Attach Document</label>
+
+                            <div class="file-upload-wrapper compact-upload">
+
+                                <!-- Upload Box -->
+                                <div class="upload-box" (click)="fileInputAadhar.click()">
+                                    <i class="fa fa-cloud-upload upload-icon"></i>
+                                    <span>Click to Upload Attach File</span>
+                                </div>
+
+                                <input type="file" #fileInputAadhar class="d-none" accept=".jpg,.jpeg,.png,.pdf"
+                                    (change)="onAttachFileSelected($event)" />
+
+                                <!-- Selected File Preview -->
+                                <div class="selected-file" *ngIf="selectedAttachFileName">
+                                    <i class="fa fa-file"></i>
+                                    {{ selectedAttachFileName }}
+                                    <button type="button" class="remove-btn" (click)="removeAttachFile()">✖</button>
+                                </div>
+
+                            </div>
+
+                            <!-- Set File Path In Form -->
+                            <input type="hidden" formControlName="aadharFilePath" />
                         </div>
                     </div>
                 </div>
@@ -128,13 +164,13 @@
                 <div class="container">
                     <div class="row justify-content-center mt-4">
 
-                        <div class="col-md-4">
+                        <div class="col-md-6 text-end">
                             <button type="submit" class="btn btn-primary btn-block">
                                 {{ isEditMode ? 'Update' : 'Submit' }}
                             </button>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-6 text-start">
                             <button type="button" class="btn btn-danger btn-block" (click)="cancle()">
                                 Cancel
                             </button>

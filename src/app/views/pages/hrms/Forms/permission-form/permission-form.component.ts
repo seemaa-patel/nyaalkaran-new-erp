@@ -21,6 +21,7 @@ export class PermissionFormComponent implements OnInit {
   id: any = '';
   isEditMode = false;
   attachmentFile: any;
+
   constructor(
     private fb: FormBuilder,
 
@@ -261,5 +262,33 @@ export class PermissionFormComponent implements OnInit {
     } else {
       this.router.navigate(['hrms/location-list']);
     }
+  }
+
+  selectedAttachFileName: string = '';
+  selectedAttachFile: File | null = null;
+
+  onAttachFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    this.selectedAttachFile = file;
+    this.selectedAttachFileName = file.name;
+
+    // store name in form
+    this.permissionForm.patchValue({
+      aadharFilePath: file.name,
+    });
+  }
+
+  removeAttachFile() {
+    this.selectedAttachFile = null;
+    this.selectedAttachFileName = '';
+
+    this.permissionForm.patchValue({
+      aadharFilePath: '',
+    });
+  }
+  goBack() {
+    window.history.back(); // goes to previous page
   }
 }
